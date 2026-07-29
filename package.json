@@ -1,0 +1,15 @@
+{
+  "name": "n8n-practices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Practice workspace for building and running n8n workflow automations locally.",
+  "scripts": {
+    "start": "n8n start",
+    "dev": "n8n start",
+    "import:workflow": "n8n import:workflow",
+    "export:workflow": "n8n export:workflow"
+  },
+  "dependencies": {
+    "n8n": "2.8.0"
+  }
+}
