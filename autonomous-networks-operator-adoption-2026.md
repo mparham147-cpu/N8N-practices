@@ -652,3 +652,206 @@ Two structural findings run through every domain above and are worth stating to 
 1. **Inventory accuracy caps your autonomy level, not your algorithm.** Every loop degrades to guesswork if the topology and as-built records it reasons over are wrong. Operators that built a unified data layer and cleaned inventory first are the ones whose loops cleared L3. Where inventory is wrong, autonomy caps at L2 regardless of the AI on top. This is why the unglamorous drone-inspection and inventory-reconciliation work is worth more than its framing suggests.
 2. **Observability of the underlay caps it too.** A device you can only poll by SNMP every few minutes and reconfigure by CLI cannot participate in a closed loop. Awareness needs streaming telemetry (gNMI on change or sub-second sample) and execution needs model-driven write access over NETCONF/RESTCONF against a YANG model — converging on **OpenConfig** and **OpenROADM**. Leading operators handle this by running two parallel threads: the network modernises on its own multi-year schedule, while the autonomy programme automates high-value scenarios on whatever subset of the estate is *already* observable, and **deliberately excludes** the parts too legacy to instrument. The underlay does not stop the programme; it bounds which scenarios are eligible for it.
 
+
+---
+
+## 7. Vendor platforms and their named operator deployments
+
+A structural warning to carry into every vendor conversation: **almost all quantified results in this field are vendor-generated.** Even in TM Forum validations, the operator supplies the data and TM Forum validates the *level classification*, not each efficiency percentage. Assume a systematic optimistic bias in every number a vendor quotes, and ask for four things before comparing any two claims: **denominator, scope, baseline, duration.**
+
+The most useful filter is: *which vendors show up as supporting suppliers on independently validated results?* Across the three ANLAV rounds, that list is short and specific: **Ericsson, Huawei, IBM, ZTE**, and (June 2026) **Makman Technology Consulting**.
+
+### 7.1 Huawei — Autonomous Driving Network (ADN)
+
+The deepest product stack and the widest named-operator footprint, weighted toward China, MEA and Southeast Asia. Portfolio: **iMaster NCE** (cross-domain/transport/IP), **iMaster MAE** (RAN), **iMaster NCE-T / NCE-FAN / NCE-IP**, **NetMaster** and the **Network Digital Map** ("One Map, One Brain"), **ICNMaster** for core, **NetEco**, and a **Telecom Foundation Model** underpinning role-based Copilots and scenario-based Agents.
+
+| Operator | Domain | Application | Reported result |
+|---|---|---|---|
+| **China Mobile (Guangdong + Zhejiang)** | Cross-domain NOC | End-to-end Autonomous Network Operation Center — the **"Dark NOC"** — for fault handling and complaint resolution across mobile bearer, wireless, core and home broadband | **+30% maintenance efficiency, −30% average MTTR**; **TM Forum 2025 Excellence Award for Autonomous Networks** ([Huawei](https://www.huawei.com/en/news/2025/6/DTW-dark-noc-award)) |
+| **China Mobile Zhejiang** | Core | **ICNMaster** with CompSpirit (complaint handling agent) and AssurSpirit (alarm diagnosis agent) | Complaint-handling efficiency **+64%**, monitoring and troubleshooting efficiency **+87%** ([Huawei ADN](https://carrier.huawei.com/en/adn)) |
+| **China Mobile Guangdong** | IP transport | **NetMaster** digital O&M experts with intent understanding and fault self-diagnosis | Qualitative; Guangdong separately holds an ANLAV certificate |
+| **LG Uplus** | RAN | Huawei **5G ITA** — automatic neighbour planning and optimisation, beam adaptation to population and traffic | Coverage-optimisation efficiency **×5**; poor-QoE user experience **+10%** ([Huawei ADN](https://carrier.huawei.com/en/adn)) |
+| **China Unicom Guangdong** | IP / B2B | 21 local networks merged into one E2E Greater Bay Area network | Latency **10 ms → 6 ms** ([Huawei ADN](https://carrier.huawei.com/en/adn)) |
+| **AIS Thailand** | RAN | Cell outage from base-station power faults in extreme weather; real-time resource optimisation. Also the joint **RAN Intelligence Pioneers Program** to accelerate AN L4 evolution | Network AI Award, FutureNet Asia 2025; Customer Experience Award, FutureNet Asia 2024 ([Huawei ADN](https://carrier.huawei.com/en/adn)) |
+| **MTN** | IP + optical | SuperConnect hierarchical controller (with Cisco and Nokia) | **Automation Solution Award, FutureNet MENA 2025** |
+| Home broadband (generic) | Fixed access | **All-Optical Access ADN**: CEI experience labels, **AssurSpirit** replacing manual site visits, **CompSpirit + FMEMate** for fault locating | Churn **−20%**, OPEX **−30%** — **vendor-claimed, no named operator** ([Huawei ADN](https://carrier.huawei.com/en/adn)) |
+
+**Strategic moves worth knowing:** Huawei launched **A2A-T (Agent-to-Agent for Telecom)** at MWC Barcelona 2026 and, with China Mobile, co-founded the **OpenAN** open-source project under LF Networking on 30 June 2026, donating the Registry Center, Orchestration Center and A2A-T SDK. OpenAN's other named members include **Orange, ZTE and AIS**; commercial verification is expected in 2027 ([Huawei](https://www.huawei.com/en/news/2026/6/openan-project); [SDxCentral](https://www.sdxcentral.com/news/huawei-autonomous-networks-framework-canonized-for-telco-agent-proliferation/)). Huawei also stated in 2024 that PoCs were in progress with **Vodafone, Singtel and MTN** ([TelecomTV](https://www.telecomtv.com/content/network-automation/l4-autonomous-networks-approach-first-commercial-deployments-52769/)).
+
+### 7.2 Ericsson
+
+Portfolio: **Ericsson Intelligent Automation Platform (EIAP)** — SMO / Non-RT RIC with an open **rApp Ecosystem** — plus Ericsson Network Manager, Cognitive Software and the Ericsson Operations Engine managed-services model.
+
+- **TDC NET (Denmark)** — **Predictive Cell Energy Management**, in production since **May 2024**, took the **first independently validated Level 4 result under ANLAV, with full marks.** It reads per-site traffic profiles and trades energy savings against measured customer experience. This is Ericsson's single most valuable reference because it is third-party assessed rather than self-reported.
+- **AT&T** — the anchor Open RAN account, with EIAP as the SMO/automation layer.
+- Ericsson has **39 ANLAV-certified assessors**, second only to Cyient, and appears as a supporting supplier in both the November 2025 and June 2026 certificate rounds.
+- At DTW Ignite 2026 Ericsson demonstrated **wall-to-wall fault management** and **dynamic 5G slice management** — turning bandwidth up and down mid-session by adding and removing slices in real time, which TM Forum's CTO noted Ericsson had said at the start of the year was not possible ([RCR Wireless](https://www.rcrwireless.com/20260519/carriers/road-to-level-4-point-solutions-wall-to-wall-autonomy-tm-forum)).
+
+### 7.3 Nokia
+
+Portfolio: **MantaRay SMO / MantaRay NM**, **Nokia AVA**, **Deepfield** for IP analytics and DDoS, and an SMO Marketplace.
+
+- **du (UAE) and Orange** are the first two operators exploring **Nokia + AWS agentic AI-powered intent-based 5G-Advanced network slicing in a live 5G network** — Nokia 5G AirScale, MantaRay SMO and agentic AI modules integrated with **Amazon Bedrock**. The agents ingest open internet data (events, timetables, incidents, traffic, maps, weather) and adjust RAN policies to meet SLAs, running in chatbot, on-demand, scheduled and autonomous modes ([Nokia](https://www.nokia.com/newsroom/nokia-and-aws-showcase-industry-first-agentic-ai-powered-network-slicing-with-du-and-orange/)).
+- Nokia is a participant in the 2026 **["Multi-agent intelligence for packet core operations"](https://www.tmforum.org/catalysts/projects/C26.0.996)** Catalyst with **Jio, TELUS, Telia and Vodafone UK**, and in **["Autonomy accelerated"](https://www.tmforum.org/catalysts/awards/DTW%20Ignite%202026-2026)** with **Deutsche Telekom, du, Etisalat UAE, MTN South Africa, Telenor, Türk Telekom and VNPT**.
+- Nokia has **10 ANLAV-certified assessors**.
+
+### 7.4 The Ericsson–Nokia rApp interoperability agreement (1 March 2026)
+
+Worth its own heading because it removes a standard objection. The two largest Western RAN vendors agreed to **cross-list their automation applications**: Ericsson joins Nokia's SMO Marketplace, Nokia joins Ericsson's rApp Ecosystem, both centred on the O-RAN **R1** interface, explicitly aimed at helping CSPs "achieve and surpass Level 4 autonomy." Both will make rApps available on both platforms, across purpose-built RAN, cloud RAN and Open RAN. Sources: [Ericsson](https://www.ericsson.com/en/press-releases/2026/3/ericsson-and-nokia-strengthen-cooperation-to-accelerate-towards-autonomous-networks); [Nokia](https://www.nokia.com/newsroom/nokia-and-ericsson-strengthen-cooperation-to-accelerate-towards-autonomous-networks/); [SDxCentral](https://www.sdxcentral.com/news/mwc-brings-nokia-and-ericsson-closer-on-autonomous-networks/).
+
+**Use this when someone says "we are multi-vendor, so autonomy is not realistic for us."** Multi-vendor is exactly the problem the industry is now organised around solving: R1 rApp portability from Ericsson and Nokia, A2A-T and OpenAN from Huawei and China Mobile, and TM Forum's vendor-agnostic solution packs, whose stated purpose is that "the instruction is the same whether you're trying to correct an IP router from Ericsson or Huawei."
+
+### 7.5 ZTE
+
+**uSmartNet / uSmartInsight**, the "Digital Nervous System" architecture, and a family of network AI agents. ZTE publishes an annual [Autonomous Networks White Paper (2026 edition, PDF)](https://www.zte.com.cn/content/dam/zte-site/res-www-zte-com-cn/mediares/zte/service/ZTE%20Autonomous%20Networks%20White%20Paper%202026%20(EN).pdf) that maps deployments to specific TM Forum scenario definitions — methodologically better than most vendor marketing, though the evidence class is uniformly vendor-claimed.
+
+Named, corroborated deployments: **China Mobile Fujian** (digital-twin intelligent network optimisation — labour cost −25%, field work orders −34%, optimisation cycle −70%) and **China Mobile Shaanxi** (dual-domain fixed-mobile intelligence brain, including an AI model for video-jamming demarcation and indoor positioning to 92% accuracy), both documented in the [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf). ZTE has **15 ANLAV-certified assessors** and is a supporting supplier in both certificate rounds.
+
+### 7.6 Google Cloud
+
+Google's **Autonomous Network Operations framework** is the most visible hyperscaler position, and unusually it has named operator deployments rather than architectures:
+
+- **Deutsche Telekom** — RAN Guardian (live in production, Germany) and MINDR (first production releases planned later in 2026).
+- **One NZ** — trialling autonomous network agents managing **voice core and OSS**, moving beyond monitoring to active execution: independently rerouting traffic or resetting network settings to restore call quality the moment a drop is detected.
+- **MasOrange** — pilot with **NetAI** delivering GraphML-based AIOps.
+- **Nokia "Network as Code"** — partnership turning complex technical code into agents that understand everyday language, so a telco can ask the network to prioritise resources for emergency response or remote healthcare without manual engineering.
+- **FutureConnections** — a *data steward agent* that automates data governance to keep digital twins accurate. This is a more important product than it sounds, given that inventory accuracy is the binding constraint on autonomy.
+
+Source: [Google Cloud, autonomous networks at MWC 2026](https://cloud.google.com/blog/topics/telecommunications/autonomous-networks-at-mwc-2026). Google also sponsored the **AN Level 4 Hackathon** at DTW Ignite 2025 with teams from **Jio, Telefónica and Telenor**.
+
+### 7.7 Nvidia and AI-RAN
+
+Nvidia is not an autonomous-networks vendor in the TM Forum sense — it sells the compute substrate and increasingly the agent frameworks. Its strategic significance is that **AI-RAN changes the economics**: if GPUs are already deployed for RAN processing, the marginal cost of running inference-based automation collapses. Named engagements: **T-Mobile US** (AI-RAN Innovation Center with Ericsson and Nokia), **SoftBank** (the most technically advanced AI-RAN work, running RAN and AI inference concurrently on shared GPU infrastructure), **Indosat Ooredoo Hutchison**, **Telenor**, and **Comcast** (edge platform).
+
+### 7.8 Specialists worth naming
+
+| Vendor | What it does | Named operator |
+|---|---|---|
+| **Grokstream** | Grok cognitive AIOps — predictive, causal, generative and agentic | **Cirion Technologies** — in production across 105,000 km of fibre in 7 Latin American countries, **90–92% alarm compression**, moving from TM Forum L3 to L4 ([Fierce Network](https://www.fierce-network.com/broadband/cirion-turns-agentic-ai-optimize-its-latin-america-network); [Grokstream, 19 May 2026](https://www.grokstream.com/grokstream-selected-by-cirion)) |
+| **Solo.io** (with Minsait, Iquall Networks, Optare Solutions) | Zero-trust runtime for agents — kagent, agentgateway, agentregistry, Istio ambient mesh | **Telefónica, Orange, Vodafone, Telstra** — governance stack running across live environments operated by Telefónica, Orange and Iquall, exercising real cross-organisation traffic; reported cutting time-to-production for components **from weeks to hours** ([Solo.io](https://www.solo.io/blog/zero-trust-agents-for-autonomous-networks-winning-best-moonshot-catalyst-at-dtw-ignite-2026)) |
+| **Cyient** | Assessment and engineering services | **48 ANLAV-certified assessors — more than any other organisation, vendor or operator** |
+| **IBM** | AN assessment and delivery | Supporting supplier in both ANLAV rounds; 14 certified assessors |
+| **Makman Technology Consulting** | AN assessment | Supporting supplier, June 2026 round |
+| **Cisco, Persistent Systems, Itochu Techno Solutions, Digitata Networks** | Assessment capability | 21, 26, 13 and 9 certified assessors respectively |
+| **Tech Mahindra, Infosys, Accenture, Capgemini, AsiaInfo, Whale Cloud, UltraPower, Amdocs, Netcracker, ServiceNow, Tupl, Elisa Polystar** | Catalyst participants and delivery partners | See the Catalyst table in §7.9 for exact pairings |
+
+### 7.9 The 2026 Catalyst portfolio — who is building what, with whom
+
+TM Forum Catalysts are where operators prototype together before committing. The DTW Ignite 2026 round had **a record 59 teams**. Below are the autonomy-relevant projects with their operator participants — this is the most complete public map of *which operator is working on which application right now*, including many with no ANLAV certificate yet. Source: [TM Forum DTW Ignite 2026 Catalyst awards](https://www.tmforum.org/catalysts/awards/DTW%20Ignite%202026-2026).
+
+| Catalyst | Application | Operator participants |
+|---|---|---|
+| **Agent fabric: A2A-T runtime — Phase III** (C26.0.910) — *winner* | Multi-agent runtime across operators | AIS, Almadar Aljadid, China Mobile, China Unicom, **Deutsche Telekom**, Etisalat UAE, Indosat Ooredoo Hutchison, LG Uplus, MTN South Africa, Ooredoo Group, **Orange**, **Telefónica**, **Telecom Italia**, **Telenor**, **Vodafone UK**, Zain Group, Zain Kuwait — **17 operators, the widest operator coalition in the programme** |
+| **A2A-T: Accelerating AN L4 toward multi-agent collaboration** (C26.0.995) — *winner, Attendees' Choice* | Cross-domain autonomous fault handling, Dark NOC | AIS, CAICT, China Mobile, Ooredoo Kuwait, XLSmart, stc |
+| **Zero-trust agents for Autonomous Networks** (C26.0.933) — *winner, Trustworthy AI* | Governing agents that act on production | Orange, Telefónica, Telstra, Vodafone Group |
+| **Conflict management in intent-based networks — Phase II** (C26.0.930) — *winner, Attendees' Choice* | Resolving conflicting closed loops | Axiata, Etisalat UAE, LG Uplus, Rogers, stc, T-Mobile USA, Telenor, Telstra, Vodafone Germany |
+| **Agentic NOC: AI-native operations for the autonomous telco** (C26.0.924) | Whole-NOC autonomy | T-Mobile USA, Telefónica, Digital Nasional Berhad, Axian Telecom, TurkNet |
+| **Multi-agent intelligence for packet core operations** (C26.0.996) — *winner* | Core network multi-agent ops | Jio Platforms, TELUS, Telia, Vodafone UK |
+| **Business-aware GNN-healing networks** (C26.0.965) — *winner* | Graph-neural-network self-healing tied to business impact | Telefónica, Verizon, Vodafone Group |
+| **E2E multi-agent smart network CapEx — Phase III** (C26.0.908) — *winner* | Autonomous capital allocation | MTN South Africa, Mauritius Telecom, Telefónica |
+| **AI accelerated: network optimization to intelligent maintenance** (C26.0.991) — *winner* | Optimisation → maintenance pipeline | China Mobile, China Unicom, Mauritius Telecom, XLSmart, **Vodacom** |
+| **Building trust in ANL4** (C26.0.972) | Trust and assurance for L4 | AIS, Indosat Ooredoo Hutchison, MTN South Africa, Omantel, Ooredoo Group, stc, Smart Communications, **Vodafone Türkiye** |
+| **Autonomy accelerated: connected intelligence for reliable agentic operations — Phase III** (C26.0.938) | Reliable agentic operations | Deutsche Telekom, du, Etisalat UAE, MTN South Africa, Telenor, Türk Telekom, **VNPT** |
+| **Agentic I2O — intent to outcome** (C26.0.944) — *winner* | Intent-to-outcome chain | **BT Group**, PLDT, Smart Communications, Telstra |
+| **Cyber twin: cyber-aware ontology for AIOps** (C26.0.963) — *winner* | Security + operations shared ontology | Telia, Vodafone Germany |
+| **Agentic AI for customer-centric O&M — Phase II** (C26.0.975) | Customer-driven O&M | AIS, China Mobile, China Unicom, **Econet Wireless Zimbabwe**, **Grameenphone**, Omantel, Telkomsel, XLSmart, stc |
+| **AI-native at scale: elevating network optimization to CX** (C26.0.979) | Optimisation tied to CX | AIS, China Telecom, Telkomsel |
+| **Agentic network resilience and lead-to-quote using AI-driven digital twin** (C26.0.916) | Resilience + quoting via twin | **Bell Canada**, du, **Entel Chile**, **Entel Perú**, **SaskTel**, Vodacom |
+| **AI decision accelerator** (C26.0.978) | Decision automation | China Mobile, China Telecom, Globe Telecom, Ooredoo Group, Telkomsel |
+| **Essential framework for telecom agentic AI** (C26.0.941) | Agentic AI framework | Deutsche Telekom, Globe Telecom, **SK Telecom**, Telefónica Germany |
+| **6G INTENSE: intent-driven operations for distributed edge** (C26.0.936) | Intent at the edge, 6G | **OTE (Greece)**, **Orange Romania** |
+| **Robotic dog: AI at the edge** (C26.0.942) — *winner, Business Gamechanger* | Autonomous physical inspection | AT&T, China Telecom, Omantel |
+| **MODaaS: accelerating agent velocity** (C26.0.993) | Agent delivery pipeline | AT&T, Globe Telecom, MTN South Africa, Omantel, Telstra, True |
+| **Boosting NPS beyond network KPIs with agentic AI** (C26.0.935) | NPS-driven agentic ops | Axian Telecom, **Elisa**, Etisalat UAE, Mauritius Telecom, Telefónica |
+| **Enterprise digital twin for ODA — Phase II** (C26.0.957) | Enterprise-wide twin | Axian Telecom, **Bouygues Telecom**, BT Group, Deutsche Telekom, Telkomsel, Vodafone Group |
+| **Wholesale broadband as a service — Phase III** (C26.0.988) | Wholesale assurance automation | **Altice Labs**, BT Group, **CityFibre**, **Deutsche Glasfaser**, **Lyse Tele**, Vodafone Group |
+| **Game X — Phase II** (C26.0.952) — *winner* | (autonomy-adjacent) | Colt, stc, Telefónica, Türk Telekom, Verizon |
+| **The butler did it: turning telco infrastructure into AI services** (C26.0.966) — *winner* | Monetising infrastructure as AI services | **One NZ**, **Personal (Argentina)**, Vodafone Group |
+| **Inter-operator composability for emergency response: OmniBOSS — Phase III** (C26.0.954) — *winner* | Cross-operator emergency automation | **Mauritius Telecom**, **Safaricom**, **Sri Lanka Telecom** |
+| **AI-powered end-to-end solution for customer experience — Phase II** (C26.0.964) | CX automation | **Batelco**, du, Indosat Ooredoo Hutchison, Mauritius Telecom, MTN South Africa, **NTT Group**, stc, **TPG Telecom** |
+| **AI-driven network monetization** (C26.0.977) | Monetising network intelligence | AIS, China Mobile, Indosat Ooredoo Hutchison, Ooredoo Group |
+| **AI for vehicle: open telecom AI infrastructure — Phase II** (C26.0.976) | Automotive-grade network AI | AIS, China Mobile, MTN South Africa, XLSmart |
+| **NPS enables best network and customer experience** (C26.0.974) | NPS-linked optimisation | China Mobile, Safaricom, Telkomsel |
+| **Infraverse 2.0 — Phase II** (C26.0.919) | Infrastructure digital twin | Mauritius Telecom, Verizon, Vodafone Germany |
+
+TM Forum also named its most engaged Catalyst participants for 2026: **Catalyst Innovation Visionary — Telkomsel and Huawei; Catalyst Innovation Voyager — China Mobile, Telefónica, AsiaInfo and Infosys** ([TM Forum](https://www.tmforum.org/news-insight/newsroom/dtw-ignite-2026-celebrates-catalyst-awards)).
+
+---
+
+## 8. Standards, specifications and open source you can cite
+
+Autonomous networks are unusually well-specified for something this new. Roughly **100+ AN standardisation projects** are running across the industry, coordinated through TM Forum's **Multi-SDO (MSDO)** initiative to remove overlaps and fill gaps. Use this section when an architecture board asks "what are we actually conforming to?"
+
+### 8.1 TM Forum — the domain-agnostic layer
+
+| Document | Title | Version / date |
+|---|---|---|
+| **IG1218** | Autonomous Networks Business Requirements and Framework | v3.0.0, 3 May 2024 |
+| **IG1218F** | Autonomous Networks Framework | v2.0.0, 14 Mar 2025 |
+| **IG1218B / E / G** | CSP practice guides — **China Mobile**, **AIS**, **Orange** | IG1218G published 22 Dec 2023 |
+| **IG1230** | Autonomous Networks Technical Architecture | v1.1.1, 9 Dec 2022 |
+| **IG1251** | Autonomous Networks Reference Architecture | v1.0.1, 11 Jul 2022 |
+| **IG1251A / IG1251E** | Reference architecture realisations; agent interaction (IG1251E underpins A2A-T) | — |
+| **IG1252** | **Autonomous Network Levels Evaluation Methodology** | v1.2.0, 16 Jun 2023 |
+| **GB1059 / GB15xx** | **AN Level Evaluation Tool (ANLET)** questionnaires, per scenario | GB1059 v1.1.0, 21 Jan 2026 |
+| **IG1256** | Autonomous Network Effectiveness Indicators (KEI/KBI/KCI) | v3.2.0, 29 May 2026 |
+| **IG1253** | Intent in Autonomous Networks | — |
+| **TMF921** | **Intent Management API** | — |
+| **IG1339** | Autonomous Networks **L4 High Value Scenarios** | v2.4.0, 20 Jan 2026 |
+| **IG1345** | Embracing Generative AI in Telecom: Amplifying AN Evolution | v1.1.0, 10 Jan 2025 |
+| **IG1369** | GenAI Use Cases | — |
+| **IG1401A / IG1401B** | AN Journey Guide — best practices for high-value scenarios; innovation in AN | v6.0.0, 31 Oct 2024 |
+| **IG1500 series** (IG1503A/B/D, IG1504A, IG1521C, IG1523A/B/D/E, IG1525E, IG1526A) | **AN L4 solution packages** per scenario | Several at Beta |
+
+All accessible from the [TM Forum AN Resources page](https://www.tmforum.org/topics/an-resources/) and the [AN solution packs page](https://www.tmforum.org/oda/solutions/anl-solution-packs). Underneath sits the **Open Digital Architecture (ODA)** — cloud-native, data-centric, microservice-based over the 60+ TM Forum Open API suite, real-time at every layer, secure by design.
+
+### 8.2 3GPP — the mobile technology-specific layer
+
+| Spec | Scope |
+|---|---|
+| **TS 28.100** | **Levels of autonomous network** for mobile networks — TM Forum used this to build its fault-management task list and weightings |
+| **TR 28.909** | Study on evaluation of autonomous network levels |
+| **TS 28.312** | **Intent-driven management services** for mobile networks |
+| **TR 28.914** | Study on intent-driven management service |
+| **TS 28.104** | Management Data Analytics (MDA) |
+| **TS 28.105** | AI/ML management |
+| **TS 28.313** | **Self-Organizing Networks for 5G** — self-healing, self-optimisation, ANR, PCI, MRO, MLB, CCO |
+| **TS 28.310** | Energy efficiency of 5G |
+| **TS 28.535 / 28.536** | Management services for **communication service assurance** (closed-loop SLS) |
+| **TS 28.530 / 28.531 / 28.541 / 28.554** | Network slicing: concepts, provisioning, NRM, KPIs |
+| **TS 28.533** | Management and orchestration architecture framework |
+| **TS 28.526** | NF management |
+| **TR 28.915** | Study on **network digital twin** management |
+| **TS 23.288** | **NWDAF** — network data analytics (with TS 29.520 for the service API and Analytics IDs) |
+| **TS 37.320** | Minimisation of Drive Tests (MDT) |
+| **Rel-18 / 19 / 20** | AI/ML for the NR air interface (CSI feedback, beam management, positioning); model life-cycle management in Rel-19 |
+
+### 8.3 ETSI
+
+| Spec | Scope |
+|---|---|
+| **GS ZSM 002** | Zero-touch network and Service Management **reference architecture** |
+| **GS ZSM 003** | End-to-end network slicing |
+| **GS ZSM 008** | Cross-domain E2E service lifecycle management |
+| **[GS ZSM 009-1](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf)** | **Closed-loop automation: enablers** — the Monitor–Analyse–Decide–Execute loop |
+| **[GS ZSM 009-2](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf)** | **Closed-loop governance** — how a human sets goals for, suspends or overrides a loop. **Read this one first** |
+| **GS ZSM 009-3** | Advanced topics in closed-loop automation |
+| **GS ZSM 011 / 016** | Intent-driven autonomous networks; intent-driven closed loops |
+| **GS ZSM 012** | AI enabling technology |
+| **GS ZSM 017** | Closed-loop automation **security** aspects |
+| **GS ZSM 018** | **Network digital twin** for enhanced ZSM |
+| **F5G 004 / 006 / 024 / 027** | F5G network architecture and E2E management; F5G-A |
+| **F5G 019** | **F5G autonomous network level definition** (fixed/optical) |
+| **ENI 035** | **IP domain AN level definition** |
+| **NFV-IFA 050** | Intent management service interface and information model |
+
+### 8.4 ITU-T, IETF, O-RAN, GSMA, CCSA
+
+- **ITU-T**: **Y.3061** autonomous networks architecture framework (Study Group 13); Y.3172 ML architecture.
+- **IETF**: **RFC 9315** Intent-Based Networking; **RFC 8969** service and network management automation framework; **RFC 8453** ACTN; **RFC 8309** service model; **RFC 8299 / 8466** L3VPN and L2VPN service models; **RFC 8632** alarm YANG model; **RFC 8402 / 8986** Segment Routing and SRv6; **RFC 8955** BGP FlowSpec; plus the digital-twin-network concepts and reference architecture work.
+- **O-RAN Alliance**: Non-RT RIC and Near-RT RIC, SMO, and the **A1 / E2 / O1 / O2 / R1** interfaces. **R1** is the one to watch — it is the interface Ericsson and Nokia have converged on for rApp portability.
+- **GSMA**: **FS.11** (SS7 interconnect security), **FS.19** (Diameter), **FS.20** (GTP-C) — the basis for autonomous signalling-attack blocking; plus the GSMA/operator **Open Telco LLM** work on telecom foundation models.
+- **CCSA**: aligns its AN level definitions to the same scale; a major contributor alongside CAICT.
+- **Linux Foundation**: **OpenAN** (autonomous networks, A2A-T runtime), **Nephio** (Kubernetes-native intent for telco workloads), ONAP, Sylva, Anuket, CAMARA.
+- **Data-plane modelling**: **OpenConfig** and **OpenROADM** over **NETCONF / RESTCONF / gNMI** — the practical prerequisite for any closed loop that has to write to a device.
+
