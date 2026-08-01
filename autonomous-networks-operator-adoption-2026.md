@@ -519,6 +519,166 @@ Source: [TM Forum AN Resources](https://www.tmforum.org/topics/an-resources/).
 | **Turkcell**, **Türk Telekom** | Named repeatedly in RAN automation/SON vendor references; no public ANLAV validation found | see §12 |
 
 
+### 5.23 NTT DOCOMO — the cleanest risk-partitioning logic published
+
+DOCOMO put a **commercial agentic AI system for network maintenance** into service on **4 February 2026** (announced 25 February), analysing traffic and alarm data in real time from **more than 1 million network devices** from base stations to core, across a base of more than 91 million subscribers.
+
+- **>50% reduction in response time for complex network failures** that previously required manual multi-engineer analysis.
+- A separate workstream achieved **~80% reduction in 5G core design and deployment time** through agentic automation; DOCOMO became the first APAC telco with a commercial 5G core on a hybrid AWS/on-prem NFV environment.
+- Built on Amazon Bedrock AgentCore with a **graph-modelled network digital twin** in Amazon Neptune, where the agentic system **dynamically selects graph algorithms** for root-cause analysis.
+- Hard operational constraint disclosed: teams must detect an incident, identify the faulty element and restore service **within one hour**.
+
+**The design principle worth stealing:** DOCOMO sequenced by *failure type*, not by domain. Failures with established procedures stay on deterministic, preconfigured automation; **agents were built specifically for complex failures without predefined solutions.** That is the cleanest published answer to "where do we put the AI and where do we leave the scripts."
+
+Sources: [DOCOMO press release, 25 Feb 2026](https://www.docomo.ne.jp/english/info/media_center/pr/2026/0225_01.html); [AWS, 2 Mar 2026](https://press.aboutamazon.com/aws/2026/3/ntt-docomo-launches-commercial-5g-core-network-on-aws); technical detail in the [AWS Database Blog](https://aws.amazon.com/blogs/database/beyond-correlation-finding-root-causes-using-a-network-digital-twin-graph-and-agentic-ai/).
+
+### 5.24 AT&T — the strongest truck-roll number in the public domain
+
+AT&T's **End-to-End Incident Management (EEIM)** platform, described by Chief Data & AI Officer Andy Markus:
+
+- **3.1 million unnecessary field dispatches prevented** in a year.
+- **More than 12 million hours of customer downtime reduced** in a year.
+- **30+ AI models** forecasting configuration issues, weather events and system failures, over **10 petabytes** of network logs, alarms, dispatch tickets and outage details that had to be reorganised first. GenAI added Q1 2022; AI agents added Q1 2025.
+- **100,000 employees** have access to AT&T's generative AI tools, consuming **>27 billion tokens/day**. The **Atlas** technician app recommends repair plans in the field.
+- Scale context: 145m wireless and 16m broadband customers, where a 20-minute outage triggers bill credits.
+
+Source: [Business Insider Africa, July 2026](https://africa.businessinsider.com/news/atandt-built-an-ai-system-to-prevent-network-outages-it-reduced-customer-downtime-by/mccs858). AT&T is also a champion of two 2026 Catalysts (Robotic dog; MODaaS) and the anchor Open RAN customer for Ericsson's EIAP.
+
+### 5.25 Deutsche Telekom — the best published example of blast-radius discipline
+
+Extending §5.6 with the operational numbers, which are unusually specific:
+
+- **RAN Guardian** has been live in production in Germany since **November 2025**. In its first month (Christmas markets) it **autonomously triggered more than 100 remediation actions**, cutting time to manage major network events **from hours to about one minute — a >95% improvement**. **237,000 events were identified for 2026.**
+- **February 2026 Carnival:** roughly **130 events/parades** each expected to draw over 10,000 participants, served by **611 mobile sites**, all pre-checked and most monitored live. **Only 5 sites** experienced peak loads and were autonomously adjusted.
+- Multi-agent design: one agent scans public sources to identify upcoming events, estimates scale and location and self-verifies; another executes measures (reallocating resources, adjusting configuration) and **documents all actions and outcomes**.
+- Now scaling to the **Czech Republic and Croatia**.
+
+**The 611-sites / 5-interventions figure is the single best published demonstration of blast-radius-limited autonomous action** — the answer to "what if it goes rogue and touches everything." Source: [Deutsche Telekom](https://www.telekom.com/en/media/media-information/archive/ai-agents-for-mobile-network-1099054) and [the MINDR release](https://www.telekom.com/en/media/media-information/archive/mindr-ai-agents-in-the-network-1102724).
+
+### 5.26 DNB Malaysia — the world-first Level 4 validation in service assurance
+
+Announced **17 October 2025**: DNB and Ericsson secured **TM Forum's world-first ANLAV validation of full Level 4 in Service Assurance** (individual service, throughput management). Ericsson's AI-powered **Intent-Based Operations** had been deployed in DNB's multi-operator core network since late 2023. The system uses GenAI to discover and resolve issues automatically and **leverages digital twins to test resolutions before applying them to the live network**.
+
+DNB's own framing ties it to unit economics: "we've built a highly efficient network that delivers world-class 5G connectivity **at one of the lowest costs globally**." DNB also reports **network MTTR cut 54%**.
+
+MTN Consulting's Arun Menon on why DNB got there first: "DNB **leapfrogged legacy operators by building autonomy into its 5G infrastructure from the start, rather than retrofitting**." Sources: [TelecomTV](https://www.telecomtv.com/content/network-automation/dnb-and-ericsson-secure-tm-forum-s-world-first-validation-of-level-4-autonomy-for-5g-service-assurance-54093/); [Light Reading](https://www.lightreading.com/network-automation/dnb-secures-level-4-automation-validation-for-5g-network); [Fierce Network](https://www.fierce-network.com/wireless/ai-driven-intent-based-automation-works-malaysia-dnbs-live-5g-network); MTTR figure via [TM Forum](https://inform.tmforum.org/features-and-opinion/how-telcos-worldwide-are-implementing-an).
+
+### 5.27 Indosat Ooredoo Hutchison — the clearest attributed dollar value and capex case
+
+IOH is the best mid-size template with a published P&L, from its TM Forum Catalyst ("Make ANL4 real," led by Huawei with IOH, Vodafone Türkiye, China Mobile and Telenor), reported by Luthfi Auzan, VP Head of Operations Transformation & Analytics:
+
+- **~40% of alarms and incidents resolved without human intervention** in the live network, especially RAN and IP-RAN
+- **20% improvement in NOC efficiency**; **15% MTTR reduction**
+- **~US$2 million annual savings** from operational excellence
+- **≥US$0.5 million retained revenue** from churn prevented by higher availability
+- Separately: **33% reduction in network trouble ticketing** and **10% customer complaint reduction** via AI-based fault propagation
+
+On capex, CEO Vikram Sinha reports capex **down 22% to IDR 9,900bn (~US$0.58bn)** while upgrading the network, with **98% capacity-planning accuracy** using AI and **~US$10 million capex saved** through AI-driven capacity planning. **This is the clearest published capex-deferral evidence in the industry.** IOH's Digital Intelligence Operations Center consolidates **110 AI use cases across 53,000+ sites**.
+
+IOH's stated method is worth quoting to a sceptical department head: *"Use cases need to be built from the bottom up,"* always anchored on reducing negative customer impact.
+
+Sources: [TM Forum Catalyst C25.5.862](https://www.tmforum.org/catalysts/projects/C25.5.862/make-anl4-real); [TM Forum Inform](https://inform.tmforum.org/research-and-analysis/proofs-of-concept/level-4-autonomy-starts-with-showing-the-value); [Fierce Network](https://www.fierce-network.com/wireless/indosat-using-ai-overhaul-its-operations-heres-how); benchmark figures via [TM Forum](https://inform.tmforum.org/features-and-opinion/how-telcos-worldwide-are-implementing-an). IOH also holds an ANLAV certificate and was an original ANLAV pilot operator.
+
+### 5.28 Vodafone Group — CIAS and Field Technician Assist
+
+Two Vodafone programmes with clean numbers, complementing the Türkiye validations in §5.7.
+
+**Cognitive Intelligence & Automation System (CIAS)** — the Global NOC platform covering RAN, core and transmission, formulated in **2019**, migrated to Google Cloud with Celfocus:
+
+- **90% improvement in mean time to detect** incidents
+- **60 "incident journeys"** automated; **>50% automation in diagnosis and troubleshooting**
+- Hundreds of network data sources, two petabytes of data
+- Andy Norton: automation *"helped us break the connection"* between growing network complexity and ever-greater operational resource — **"CIAS has been a major factor in stopping a huge payroll explosion."**
+- **Over 50 people in the operations team were retrained and upskilled** in data science, data engineering and agile development, and now influence the ongoing evolution of CIAS. Vodafone created a role that did not previously exist: **Head of Digital & Zero Touch Operations**.
+- The migration itself was run safety-first: staggered market rollout, constant testing, deliberately elongated timeframes — and was *"silent and invisible"* to NOC teams.
+
+**Field Technician Assist** (with Celfocus on Google Cloud, deployed October 2025 across European markets) — presents technicians with the **three best solutions** for an incident, which they evaluate and feed back on:
+
+- **Repeated field visits reduced 18% at proof of concept → 28% at MVP → targeting 35%**
+- **~10 minutes less engineer time per incident**
+
+**That PoC → MVP → target progression is the most useful single data point in this document for setting a realistic business-case trajectory.** Sources: [TelcoTitans on CIAS](https://www.telcotitans.com/vodafonewatch/vodafone-global-noc-goes-cloud-native-readying-for-genai/8171.article); [TelcoTitans on Field Technician Assist](https://www.telcotitans.com/vodafonewatch/case-study-vodafone-seeing-tangible-ai-success-in-the-field/9584.article); [Celfocus case study](https://www.celfocus.com/case-studies/vodafone-transforming-field-services-to-boost-customer-trust).
+
+Vodafone also pivoted structurally in 2021–22, forming the **Vodafone Europe One Tech Team** to run OSS simplification and modernisation alongside process standardisation and a true multi-market NOC model, explicitly to reduce integration points.
+
+### 5.29 BT Group — the cost baseline that justifies the whole programme
+
+BT has published its *problem statement* in more detail than any other operator, and its outcomes not at all. Reza Rahnama, MD Mobile Networks, at AWS re:Invent 2025:
+
+- **Network operating costs reach up to one-fifth (≈20%) of revenue** for major operators, largely because much of the operation is manual. **This is the single most reusable number in this document for opening a CFO conversation.**
+- **12,000 events per day**; **11,000 network changes per week** — "while they are successful in most cases, we want to reduce the risk of those changes"
+- **4,000 KPIs monitored per tower** across **20,000 macro sites**; ~30 million provisioned mobile subscribers
+- Architecture: a **Data-Driven Operations unified data layer**, Amazon Bedrock AgentCore, SageMaker for multivariate anomaly detection, Amazon Neptune for network topology graphs
+- First three use cases are deliberately **diagnostic, not actuating**: multivariate anomaly detection, root cause analysis, service impact analysis
+- Governance model: *"Each use case begins with agent recommendations reviewed by human operators before execution. As confidence builds through validated outcomes, the automation boundary gradually expands."*
+- On people: *"we need a new skill set that includes software engineering teams and AI engineering teams operating mobile networks."*
+
+BT's five-year AWS agreement (20 August 2025) is **explicitly aligned to TM Forum's ODA** and commits to enterprise-grade security for UK critical national infrastructure. Sources: [TelcoTitans](https://www.telcotitans.com/btwatch/bt-seeks-to-bring-self-healing-network-vision-to-life-with-a-little-help-from-aws/9974.article); [AWS/BT](https://press.aboutamazon.com/aws/2025/8/bt-group-extends-agreement-with-aws-to-deliver-smarter-faster-more-reliable-services-for-customers); [Appledore](https://appledoreresearch.com/report/bt-autonomous-networks-and-aws/). BT also champions the **Agentic I2O** and **Enterprise digital twin for ODA** Catalysts.
+
+### 5.30 Cirion Technologies — a wholesale/transport operator's route to L4
+
+A useful case if your audience is transport or wholesale rather than mobile. Cirion (Latin America's former Lumen business, Miami-based) moved **Grokstream's Grok AIOps from pilot to production in six months** across **105,000 km of terrestrial and subsea fibre in seven countries**:
+
+- **90–92% alarm compression** — a NOC that once triaged 100 alerts focuses on about eight
+- CTIO **Paul Choiseul** rates Cirion at **TM Forum Level 3 today, targeting Level 4** and a self-healing network
+- The platform correlates telemetry from subsea cables and Metro Ethernet elements simultaneously, learning the "fingerprints" of failure modes from historical alarm data
+
+Sources: [Fierce Network](https://www.fierce-network.com/broadband/cirion-turns-agentic-ai-optimize-its-latin-america-network); [Grokstream, 19 May 2026](https://www.grokstream.com/grokstream-selected-by-cirion).
+
+### 5.31 Additional operator results reported through TM Forum
+
+From TM Forum's 2025 benchmark whitepaper and CEO keynote at Innovate Asia 2025, [published 15 April 2026](https://inform.tmforum.org/features-and-opinion/how-telcos-worldwide-are-implementing-an):
+
+| Operator | Result |
+|---|---|
+| **DNB (Malaysia)** | Network **MTTR cut 54%** |
+| **Telstra** | **30% faster time to market** and **20% opex reduction** in 5G network slicing |
+| **Telkomsel** (east Indonesia AI predictive network ops trial) | Wireless traffic loss **−12.6%**, MTTR **+6%**, customer experience index **+14.7%** |
+| **Indosat Ooredoo Hutchison** | **33% reduction** in network trouble ticketing; **10%** customer complaint reduction |
+| **Jazz (Pakistan)** | **40% reduction in dropped calls**; **55% of voice service incidents resolved automatically** via closed-loop zero-touch VoWiFi and VoLTE provisioning |
+
+TM Forum's own summary of what L4 delivers in network operations centres: **more than 30% reduction in back-office O&M manpower** and **30% average MTTR reduction** for faults and customer complaints.
+
+### 5.32 AIS Thailand — the hard energy numbers
+
+Supplementing §5.8, because these are sustainability-disclosure grade rather than press-release grade. AIS's **AI-Enabled Network Energy Efficiency Program** deploys AI to manage base-station energy nationwide, analysing traffic load and user behaviour by location and time for automated dynamic adjustment:
+
+- **38,321 MWh/year electricity saved**
+- **19,157 tCO2e/year greenhouse gas reduction**
+
+Alongside: renewable generation 60,106 MWh/year (30,047 tCO2e/year avoided), data-centre equipment management 876 MWh/year, group total **53,688 tCO2e reduced**, alternative energy at **13,482 sites**. **This is the best hard-kWh figure in the industry attributable to an AI energy-optimisation programme**, and it sits in a sustainability report rather than a press release. Source: [AIS Sustainability — Climate Actions](https://sustainability.ais.co.th/en/sustainability-priorities/act-on-climate/climate-actions).
+
+AIS has also established a **Data and Artificial Intelligence Governance Policy** aligned to ethical principles and recognised technology standards — useful precedent if your compliance function asks what governance looks like. Its stated driver is worth quoting to any operator worried about headcount: *"Without increasing the size of the team, deploying autonomous systems was the only option for managing the complexity of the new 5G core"* (Boonchoung Tansuthepverawongse, Head of Network Data and OSS Management Unit, [TM Forum Inform](https://inform.tmforum.org/features-and-opinion/ai-native-networks-and-autonomous-cores-how-telecoms-is-re-architecting-the-network-for-the-ai-era)).
+
+### 5.33 Orange — how the value is actually tracked
+
+Supplementing §5.5 with the financial governance, which is the most transferable part of Orange's programme:
+
+- **More than €300 million of value from data and AI generated in 2025** — defined as revenue uplift plus opex and capex gross savings — against a target of the same magnitude.
+- Target of **€600 million per year by 2028**.
+- **300+ AI use cases** identified; **AI training for all employees**.
+- Value **"is tracked against a group-wide dashboard with country-level accountability."**
+- Steve Jarrett, Chief Data & AI Officer: *"We are saving many tens of millions of euros thanks to AI in network CAPEX planning, but we're also using AI to transform how our NOC and field services operate."*
+- Named leadership structure: Group CTO Laurent Leboucher, Chief Data & AI Officer Steve Jarrett, and a dedicated **AI for Networks VP (Olivier Simon)** — a role that exists solely for this.
+- Olivier Simon on the data foundation: *"network performance is accessible to marketing employees as an automated data model, and customer complaint data can be referenced by network engineers. We refer to this as a **'data democracy'** of multi-domain data sharing."*
+
+Note the honest caveat: the €300m is **all** data and AI value, not autonomous networks specifically. Sources: [Orange results presentation](https://mastermedia.dam-broadcast.com/pm_12751_454_454158-t4ajl82jj9.pdf); [Light Reading](https://www.lightreading.com/ai-machine-learning/orange-ceo-hails-ai-efficiencies-but-stresses-it-shouldn-t-replace-humans); [TM Forum](https://inform.tmforum.org/features-and-opinion/how-telcos-worldwide-are-implementing-an).
+
+**Orange is also the industry's most useful cautionary tale.** At its February 2023 Capital Market Day, CTIO Michaël Trabbia committed publicly: *"Our ambition is to move from level one or two currently depending on the country to **level four by 2025**."* Alongside it: full recovery of a core mobile network in under an hour versus at least a week; network anomaly detection in three minutes instead of five hours; network power consumption down up to 20% ([TM Forum, Feb 2023](https://inform.tmforum.org/features-and-opinion/orange-sets-ambitious-autonomous-network-operation-goals)). **That target was missed** — TM Forum's 2026 assessment puts the industry at 1.5–2.1 with Orange among the European leaders but not at L4. Use this when someone proposes a two-year L4 target for a brownfield estate.
+
+### 5.34 T-Mobile US — Winter Storm Fern, the resilience argument
+
+Extending §5.17 with the detail, because this is the best available evidence for framing autonomy as a **resilience and regulatory** argument rather than a cost one. During Winter Storm Fern, 23–27 January 2026, which affected 30+ states and left over a million people without power:
+
+- **~30,000 automated antenna adjustments in three days** by AI-based SON — tilt, coverage pattern, traffic redirection to neighbouring sites, re-optimising **every 15 minutes**
+- Sites kept running for **>250,000 additional minutes** through AI-managed battery conservation and powering down spectrum layers
+- **68% of impacted customers reconnected within 1 hour; 98% within 8 hours**
+- ~10% of sites down in the affected geography, but only ~1% of customers impacted
+
+John Saw, CTO: *"Many of them got their T-Mobile service back before they even got power back. That's the power of autonomous network, and we're doing more and more of that."*
+
+Sources: [T-Mobile / BusinessWire, 4 May 2026](https://www.businesswire.com/news/home/20260504272270/en/Every-Second-Counts-T-Mobile-Advances-a-Stronger-Smarter-More-Resilient-Network-for-Americans); [Fierce Network](https://www.fierce-network.com/wireless/mwc-t-mobile-cto-talks-big-autonomous-network-ambitions).
+
 ---
 
 ## 6. Use-case catalogue by department
