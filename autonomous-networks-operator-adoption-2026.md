@@ -246,3 +246,275 @@ From the same survey ([TM Forum Inform](https://inform.tmforum.org/features-and-
 - Lower-rated but real: lack of AI/AN skills (36% very challenging), immature key technologies (33%), lack of scaled AN use cases (32%).
 
 ---
+
+## 5. Operator case files
+
+Ordered roughly by depth of published evidence. Each entry gives the programme, the domains touched, the specific applications, and the measured results with attribution.
+
+### 5.1 China Mobile — the reference implementation
+
+The largest and best-documented autonomous-network programme in the world. 31 provincial operating companies, ~1 billion mobile customers and 309 million wireline broadband customers as of June 2024 ([TM Forum AN Level 4 Industry Blueprint](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf)). TM Forum's CTO names it as the global leader outright.
+
+**Strategy: the "lights-out factory."** China Mobile was the first CSP to set an L4 goal at large scale in a production network. It re-mapped its full O&M panorama into **more than 100 end-to-end scenarios**, built a three-tier value-evaluation system, ranked them, and used a "pilot first, then promote" rollout. Its five measures are: value-driven scenario selection → concept and process optimisation → automation of the production pipeline → AI+ innovation (large and small models plus O&M agents) → data governance.
+
+**Published results:**
+
+| Period | Result | Attribution |
+|---|---|---|
+| 2023 | Overall **AN L3.2**; **80% reduction in major network faults**; **+20% sites maintained per person**; **3,200 person-years** of labour saved; **4 billion kWh** electricity saved; contributed to **70 AN technical standards and 15 whitepapers**; launched a **13.9-billion-parameter telecom LLM** | Operator-reported via [TM Forum AN Journey Guide, Nov 2024](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf) |
+| 2026 | AN upgraded to **L4 across 21 high-value scenarios** (service provisioning, complaint handling, fault management); **31 core workflows restructured**; **45% of manual and sequential tasks streamlined**; **efficiency in key operations +70%**; **6,000 person-years saved annually**; **>8 billion kWh/year** electricity reduction | Li Huidi, EVP, keynote "AN L4 Powering the IQ Era", reported by [Capacity](https://capacityglobal.com/news/china-mobile-evp-li-huidi-an-l4-powering-the-iq-era/) |
+| 2026 | **JIUTIAN Network Large Model** driving a three-phase cross-domain closed loop (service assurance → fault repair → network restoration). Provincial pilots **serving 110 million users**; live-network verified **MTTR −25%**, **>100 person-years** annual labour saved | Operator-reported, [Capacity](https://capacityglobal.com/news/china-mobile-evp-li-huidi-an-l4-powering-the-iq-era/) |
+
+**Per-province results — these are the numbers that persuade a sceptical head of operations:**
+
+- **Guangdong: IP-domain MTTR reduced 50%.** **Xinjiang: core-network MTTR reduced 87%, and complaint handling reduced 65%.** Guangdong has ~300 million subscribers, Xinjiang ~330 million. Source: George Glass, CTO of TM Forum, [RCR Wireless, 19 May 2026](https://www.rcrwireless.com/20260519/carriers/road-to-level-4-point-solutions-wall-to-wall-autonomy-tm-forum). Coming from the neutral standards body rather than the operator or the vendor, this is unusually strong attribution.
+- **Guangdong + Zhejiang "Dark NOC" (with Huawei):** end-to-end Autonomous Network Operation Center using a telecom foundation model, with role-based Copilots and scenario-based Agents. **30% improvement in maintenance efficiency and 30% reduction in average MTTR.** Commercially deployed across fault management and complaint handling, covering mobile bearer, wireless, core and home broadband. Won TM Forum's **2025 Excellence Award for Autonomous Networks**. Source: [Huawei, 18 June 2025](https://www.huawei.com/en/news/2025/6/DTW-dark-noc-award) (vendor-claimed, but award-corroborated).
+- **Zhejiang (with Huawei ICNMaster):** complaint-handling efficiency **+64%**, monitoring and troubleshooting efficiency **+87%** ([Huawei ADN page](https://carrier.huawei.com/en/adn), vendor-claimed).
+- **Fujian (with ZTE), digital-twin-based intelligent network optimisation:** labour cost **−25%**, vehicle/equipment cost **−29%**, field dispatch work orders **−34%**, network-optimisation cycle **−70%**. At 25 major traffic intersections covering 30,000 users, average speed rose **12 Mbps → 18 Mbps** and complaints per 10,000 users fell **5 → 2**. Across 15 large sporting events/concerts, monitoring-and-locating delay fell **60 minutes → 10 minutes** and guarantee cost fell **1,200 → 300 person-hours**, with zero user complaints. Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf).
+- **Shaanxi, fixed–mobile dual-domain "intelligence brain":** unified QoE-KQI-KPI poor-experience detection, complaint prediction from service tracks, indoor coverage black-spot discovery, PON alarm deep diagnosis. Average service-perception optimisation time fell **one week → two days (≈90% efficiency gain)**; indoor vertical positioning accuracy reached **92%**. Source: same guide.
+
+**Multi-agent phase (2026).** The **A2A-T** Catalyst — the industry's first telecom-grade multi-agent interaction protocol, aligned to TMF IG1251E — won *Outstanding Catalyst, Attendees' Choice* at DTW Ignite 2026. After **one year of commercial operation**: cross-domain fault handling **hours → minutes**, dispatch volume **−22.4%**, scheduling efficiency **+91%**, recovery time **−16.45%**, night-shift staffing **−36%** (equivalent to **>120 digital employees**), **>90% alarm auto-diagnosis**, **>90% fault-localisation accuracy**, **MTTR −25%**, and **annual OPEX savings exceeding CNY 20 million**. Source: [TM Forum Catalyst C26.0.995](https://www.tmforum.org/catalysts/projects/C26.0.995).
+
+**Open source.** China Mobile co-founded the **OpenAN** project with Huawei under LF Networking, donating the initial Registry Center, Orchestration Center and A2A-T SDK ([Huawei, 30 June 2026](https://www.huawei.com/en/news/2026/6/openan-project)).
+
+**Independent validation.** ANLAV certificates for **Anhui, Fujian, Guangdong and Henan** (Nov 2025) and for China Mobile Communications Corporation (Jun 2026).
+
+**Honest caveat to volunteer before someone else does:** TM Forum's CTO notes China Mobile "has only covered eight or 10 scenarios; it's not about to run out of work." Even the leader is not L4 end-to-end.
+
+### 5.2 China Telecom — the ROE argument
+
+China Telecom is the operator that made the **financial** case most explicitly, which makes it the best case file for a CFO conversation.
+
+- **Method:** it decomposed **return on equity** using DuPont analysis, derived three business-value directions (lean cost management; cloud-network quality improvement and revenue generation; efficient asset operation), broke those into six requirements and **16 indicators** — including smart electricity meter collection coverage, automatic fault identification rate, service-provisioning time, service-inspection automation rate and automatic complaint-handling rate.
+- **Result: ROE rose from 6.41% (2022) to 6.93% (2023)**, alongside **savings of over 1 billion kWh of electricity annually**. Overall AN level **L3+** in 2023, with a target of **L4 in 40% of high-value scenarios**. Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf).
+
+**Network LLM in maintenance (all 31 provinces).** Applied to network status awareness, emergency support, knowledge retrieval, fault classification and disposal, on-site comprehensive maintenance, work-order quality audit, wireless network optimisation and IP traffic prediction. **Average accuracy >80%**; results returned **within 10 seconds**; cross-layer fault locating improved to **minute level**; fault-neutralisation efficiency **+20%**; on-site installation/maintenance time **−50%**; automatic completion rate of complaint work orders **+10%**.
+
+**IP network change simulation (this one is for your architecture and change-management teams).** More than **70% of major IP network failures are caused by manual configuration errors**. China Telecom built a digital-twin-based online simulation with control-plane and data-plane verification (CPV/DPV), supporting **20+ mainstream routing protocols** across multi-vendor devices, that assesses proposed changes before execution. Pilot in a prefecture-level metropolitan area network and a mobile carrier network: **accuracy of preventing network-change risk improved by more than 80% in advance**, with an **expected avoidance of over $140 million per year** if applied nationwide.
+
+**Independent validation.** ANLAV: **IP Network Fault Management — Level 4.0** and **RAN Network Optimization — 3.9**, both Guangdong, Nov 2025. Provinces certified across rounds: Anhui, Guangdong, Guizhou, Hubei, Jiangsu, Shanghai, Zhejiang.
+
+### 5.3 China Unicom — B2B private lines and energy at scale
+
+- **Assessment scope:** ANL evaluations across **5 networks in 8 provinces**, focused on high-value scenarios using GenAI.
+- **Complaint handling:** **1.5 million customer-complaint diagnoses per month** with an **80% one-time problem-resolution rate**.
+- **Energy:** intelligent energy-saving systems cover **98% of base stations**, saving **over 40 million kWh per month**.
+- **Capability platform:** an open platform aggregating **2,800 capabilities**, invoked **over 38 billion times per month**.
+- **All-optical B2B private lines (Hebei):** deployed at scale over **900+ nodes across 12 cities** — the largest provincial government/enterprise private network in the group. Nationally it integrated **84 sets of vendor controllers and CPE control systems (Huawei, ZTE, FiberHome) across 31 provinces, managing more than 100,000 network elements**, with plug-and-play CPE and end-to-end automatic configuration. This is the strongest published multi-vendor orchestration reference in the industry.
+- **Guangdong Unicom (with Huawei):** 21 local networks merged into one end-to-end network in the Greater Bay Area, **latency reduced from 10 ms to 6 ms** ([Huawei ADN](https://carrier.huawei.com/en/adn), vendor-claimed).
+
+Sources: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf); ANLAV certificate Nov 2025.
+
+### 5.4 Telefónica — the best European roadmap to copy
+
+Telefónica's **Autonomous Network Journey (ANJ)**, launched in 2021, is the most transparent operator programme in Europe, and the only one that publishes a named list of Level 4 use cases.
+
+**The 12 fully operational Level 4 use cases at end-2025** ([Telefónica press release, 18 February 2026](https://www.telefonica.com/en/communication-room/press-room/telefonica-accelerates-transformation-autonomous-networks-reaches-12-level-4-cases/); [PDF](https://www.telefonica.com/en/wp-content/uploads/sites/5/2026/02/pr_telefonica_autonomous_networks-.pdf)):
+
+| # | Level 4 use case | OpCo | Department it belongs to |
+|---|---|---|---|
+| 1 | Autonomous creation of network capacity (**Fractal**, AI) | Vivo Brazil | Planning / capacity |
+| 2 | **Digital twin for the transport network (NetOptimizer)** | O2 Germany | Transport engineering |
+| 3 | Autonomous detection and resolution of weaknesses in the **IP network** | Telefónica España | IP operations |
+| 4 | Autonomous detection and resolution on the **virtualised 5G Core** | Vivo Brazil | Core operations |
+| 5 | Intelligent planning for customer **fibre** deployment (**Smart CAPEX**) | Telefónica España | Fixed access planning / capex |
+| 6 | Intelligent planning for the **transmission network** | O2 Germany | Transport planning |
+| 7 | **NetCheck** for error-free **software changes** on the IP network | Telefónica España | Change management |
+| 8 | **NetCheck** for intelligent **configuration** of the IP network | Telefónica España | Configuration management |
+| 9 | Autonomous creation of client **fibre capacity** (**Fractal II**) | Vivo Brazil | Fixed access capacity |
+| 10 | **Operations analytics, ticketing and diagnostics** automation virtual assistant | O2 Germany | NOC / service desk |
+| 11 | **In-service software upgrade of the 5G Core** | O2 Germany | Core change management |
+| 12 | Intelligent **multi-domain correlation at customer level** for proactive detection of impact, anomalies and root cause in 4G/5G | O2 Germany | Service Operations Center |
+
+Note how these map onto exactly the departments you want to persuade: planning, transport, IP, core, fixed access, change management, NOC and cross-domain assurance. This is the single best "you can do this in *your* department" slide available.
+
+**Targets:** average autonomy level **3.75 by 2028** and **Level 4 by 2030** across Spain, Brazil and Germany, announced at the November 2025 Capital Markets Day. **Independent validation:** ANLAV certificate for **Telefónica Brasil**, June 2026.
+
+**Reported results for specific loops** (from [tecknexus](https://tecknexus.com/telefonica-level-4-network-automation-achievements-with-ai-digital-twin/) **[secondary]**, so treat with a little caution): **70% reduction in flapping-related service impact** with manual work removed; **80% faster analyses** for planning/operations/optimisation; **40% drop in capacity issues**; **>90% reduction in sites experiencing high load with widespread customer impact**; **5% latency improvement** from virtual optimisation before rollout. O2 Telefónica's NetOptimizer reached **TM Forum Level 4 autonomy for configuration tasks in the IP and microwave domains**.
+
+TM Forum's CTO adds a useful reality check: Telefónica's dozen L4 cases are "a series of silo projects scattered across its different operating companies" — the next discipline is stringing them together.
+
+### 5.5 Orange — breadth across affiliates, and the governance model
+
+Orange is the other European leader named by TM Forum. It contributed **IG1218G "Orange Practice on Autonomous Networks"** to the Forum ([published 22 December 2023](https://www.tmforum.org/resources/how-to-guide/orange-practice-on-autonomous-networks-v1-0-0-ig1218g/)).
+
+**Live scenarios by affiliate:**
+
+| Affiliate | Domain | Scenario | Status |
+|---|---|---|---|
+| **Orange Romania** | RAN | RAN fault management | High autonomy |
+| **Orange Romania** | Core / service | 5G service assurance | High autonomy |
+| **Orange Slovakia** | RAN | RAN energy management | High autonomy |
+| **MasOrange (Spain)** | IP | IP network optimisation | **TM Forum-certified Level 4** |
+| **Orange France** | RAN | Performance, capacity, provisioning | In progress |
+
+Source: Orange interview with TM Forum, ["Orange on Autonomous Networks: AI Automation, Level 4 Results and What Comes Next"](https://www.youtube.com/watch?v=yXgKJrwZ-Mo). MasOrange also received an ANLAV certificate in June 2026.
+
+**Orange's governance model is the most transferable part.** Philippe Ensarguet, VP cloud and software engineering, describes a deliberate maturity ladder — **assistive AI → supervised agentic AI → bounded autonomy → cross-domain orchestration** — and a "business value first" selection method: Orange runs a **high-value-scenario methodology with 20 scenarios**, and starts from "what could create the most business value at the borders of our affiliates," not from what is technically feasible. Orange applies agentic AI across **5G security operations, telco cloud operations, RAN energy optimisation, lifecycle management and incident management**. His success metric is deliberately not agent count or token spend: *"how many incidents we resolve faster... how customers experience got fewer [issues]... how operations teams are spending less time coordinating manually."* Source: [RCR Wireless, 14 July 2026](https://www.rcrwireless.com/20260714/carriers/agentic-ai-orange-says).
+
+Orange is also a member of the **OpenAN** open-source project ([SDxCentral](https://www.sdxcentral.com/news/huawei-autonomous-networks-framework-canonized-for-telco-agent-proliferation/)) and a signatory of the TM Forum Autonomous Networks Mission manifesto.
+
+### 5.6 Deutsche Telekom — production agentic AI in the RAN
+
+DT is the clearest European example of **agentic AI already running in production**, as opposed to a roadmap.
+
+- **RAN Guardian Agent** — built with Google Gemini models, **already live in production in Germany**. It monitors network behaviour during high-impact events and traffic surges, detects emerging performance issues and **autonomously initiates corrective actions**.
+- **MINDR (Multi-Agentic Intelligent Network Diagnostics & Remediation)** — announced with Google Cloud for MWC 2026. A collaborative multi-agent system on Google Gemini/Vertex AI using Google's **Autonomous Network Operations framework**, intended to use the **A2A protocol** for agent coordination. It extends RAN Guardian from single-domain optimisation to **end-to-end, service-level diagnostics and controlled remediation across domains**, with explainable AI-driven actions. Designed, tested and verified by DT, with **first production releases planned for later in 2026**.
+
+Sources: [Deutsche Telekom media release](https://www.telekom.com/en/media/media-information/archive/mindr-ai-agents-in-the-network-1102724); [DT MWC 2026 MINDR factsheet](https://mwc.telekom.com/downloads/DT_MWC2026_Factsheet_MINDR.pdf); [Google Cloud, autonomous networks at MWC 2026](https://cloud.google.com/blog/topics/telecommunications/autonomous-networks-at-mwc-2026).
+
+### 5.7 Vodafone — validated fault management and an autonomous SOC
+
+- **Vodafone Türkiye** holds three ANLAV validations, all in fault management and all in June 2026: **RAN fault management 3.4, IP network fault management 3.4, transport network fault management 3.6**. This is the most complete published *cross-domain* fault-management assessment by any single operator, and therefore the best template if your pitch is "start with fault management everywhere."
+- **Vodafone Group has 24 ANLAV-certified assessors** — joint-fourth in the industry — which is a serious in-house capability commitment.
+- Vodafone is a signatory of the [TM Forum Autonomous Networks Mission manifesto](https://www.tmforum.org/missions/autonomous-networks).
+- **Vodafone Oman's Zero-Touch SOC** (cyber security, not network operations) integrates detection, investigation, containment and recovery into a fully automated AI/ML workflow. Reported: **incident resolution from about one hour to under ten minutes**, an operation that **required eight analysts now run effectively by three**, and **more than 8,000 analyst hours returned annually**. Source: [Telecom Review Middle East](https://www.telecomreview.com/articles/telecom-operators/26173-vodafone-oman-building-the-next-generation-of-cyber-defense/) — operator-sourced trade article, so **[secondary]**.
+
+### 5.8 AIS Thailand — the "Cognitive Techco," and the best mid-size template
+
+AIS is the most decorated non-Chinese operator in this space and the most useful template for an operator that is not the size of China Mobile. It holds **three ANLAV validations including two at 4.0**, and acts as **Autonomous Networks coach for the Singtel Group**.
+
+| Scenario | Level | Date |
+|---|---|---|
+| RAN Energy Efficiency Optimization | **4.0** | Jan 2026 |
+| Service Assurance — Individual Services | **4.0** | Dec 2025 |
+| Core Network Stability | **3.6** | Nov 2025 |
+
+**Architecture.** A "1+2+N" service layer (converged data platform + AI/LLM engine + N operational centres) over a resource layer AIS calls **MCAID** — Manager, Controller, Analyzer, AI inference/LLM, and Digital twin — per domain, with multi-vendor EMS/NMS integration underneath.
+
+**Applications and results** ([TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf)):
+
+- **Geo-temporal CX digital twin.** Probe data (time, location, device, behaviour, control and user plane) fused with MR, performance, alarm and configuration data. Outputs each customer problem with "4W" (who, when, where, what) and correctness/completeness scores, feeding both the call centre and the MyAIS app **and** the optimisation engine.
+- **Burst-traffic handling.** Detects traffic bursts from crowd gathering (sports events, traffic jams) **in minutes** and balances load to neighbouring cells by adjusting antenna parameters — **+10% edge user experience**.
+- **Minute-level cell outage detection and compensation** — **90% reduction in traffic loss** in extreme scenarios.
+- **Overall: CX +10%, traffic loss −90% in extreme scenarios, network efficiency +20%**, and **>20% improvement** in fault-identification/root-cause and complaint-prediction efficiency.
+- **RAN CPRI risk prevention** — AIS developed it and shared it with Telkomsel through the Singtel Group AN-coach mechanism, which significantly shortened Telkomsel's design and implementation time.
+- With Huawei, AIS built a solution for **cell outage during extreme weather / power-supply faults at base stations** ([Huawei ADN](https://carrier.huawei.com/en/adn)).
+
+AIS is also a member of **OpenAN** ([SDxCentral](https://www.sdxcentral.com/news/huawei-autonomous-networks-framework-canonized-for-telco-agent-proliferation/)).
+
+### 5.9 MTN Group — Africa's IP + optical case
+
+MTN implements AN under its **Ambition 2025 / PACE** strategy, and published **AN Blueprint 2.0** in 2023 establishing group-wide ANL standards and a use-case library. For transport it uses its own **CASSI** framework (converged and congestion-free, always-on, scalable, simplified, intelligent).
+
+**The problem, stated in the operator's own numbers:** across MTN OpCos in twelve months, **more than 4,000 faults and over 3,000 fibre cuts**, with **one day to demarcate a fault and another three days to fix it**.
+
+**The solution — SuperConnect IP+Optical, deployed in MTN South Africa** with Huawei, Cisco and Nokia under a hierarchical controller:
+
+- **Self-monitoring:** automatic cross-layer link discovery between IP routers and optical terminals via LLDP and traffic-pattern comparison, giving 100% accurate cross-layer link data on one map. **More than 12,000 IP RAN sites and over 200 optical transport sites** visualised on real GIS topology; **more than 150 cross-layer links** automatically created and monitored.
+- **Self-diagnosis — "one fault, one ticket":** alarm compression correlates IP and optical alarms, automatically identifying optical-layer SLA degradation, fibre cuts and port failures. **Fault demarcation time reduced from one day to five minutes.**
+- **Self-optimising:** end-to-end cross-layer protection recommendation, shared-risk link group identification, avoidance of unnecessary protection switching and network flapping.
+
+Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf). **MTN South Africa received an ANLAV certificate in November 2025.** MTN and Huawei won the *Automation Solution Award* at FutureNet MENA 2025 ([Huawei](https://carrier.huawei.com/en/adn)). MTN Group is a signatory of the TM Forum AN Mission manifesto.
+
+### 5.10 stc (Saudi Arabia) — core network and change-management autonomy
+
+stc set a goal of **ANL 4 in some scenarios in 2025** and holds an ANLAV validation for **Core Network Fault Management at 3.6** (Nov 2025). Its 2024–25 focus was automatic network change and AIOps ([TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf)):
+
+- **Digital-twin-based cloud-network topology visualisation.** A five-layer twin (services, networks, network elements, cloudOS, hardware), dynamically refreshed, with health modelling across four dimensions (resource, communication, specification, service). Result: **consolidated from 5+ portals to 1**, and **fault-demarcation time cut from 2 hours to 15 minutes**.
+- **Pipeline-based network change and deployment automation.** Automatic execution via a unified pipeline **removing 80% of manual breakpoints**, with **200+ test cases deployed in minutes**, covering both telco cloud and core network.
+- **Intelligent signalling-storm simulation and emergency assistance** — modelling misconfigurations, software bugs and mass simultaneous device attach in the twin before they hit production.
+- Planned for 2025: foundation models for alarm analysis, an intelligent copilot, and a complaint-handling expert.
+
+### 5.11 Telkomsel (Indonesia) — predictive fronthaul, and a Level 4 service-assurance validation
+
+- **ANLAV: Service Assurance — Individual Services, Level 4.0** (Feb 2026). Telkomsel was also one of the six original ANLAV pilot operators.
+- **Architecture:** an **AN Level 3.5** design introducing a *Resource Engine* for single-domain autonomy plus service-level cross-domain collaboration, built on a built-in AI engine and standard southbound interfaces (PMS, YANG) with a northbound domain API to OSS.
+- **CPRI fronthaul optical-link fault prediction.** Fronthaul link tickets are estimated at **~70% of total fault tickets**. Telkomsel collects wavelength, fibre length, transmission mode, temperature and inventory configuration over a rolling **15-day** window, reconstructs the fronthaul topology and predicts faults. **Accuracy above 80%**, with risk handling folded into routine troubleshooting — the rise in predicted-risk tickets essentially matches the decline in actual fault tickets. This is the cleanest published example of **shifting from reactive out-of-service fault management to proactive risk management**.
+- **Massive-event self-assurance** was recognised at DTW 2023-Ignite and **deployed across 37 sites in Indonesia**.
+
+Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf).
+
+### 5.12 Chunghwa Telecom (Taiwan)
+
+Working on closed-loop automation for specific scenarios **since 2019**. Achieved **L3** in ANL assessments for fixed and mobile broadband services, and developed an **automated fixed-broadband service rate-upgrade mechanism benefiting 1.16 million users**. ANLAV validations March 2026: **RAN Fault Management 3.7** and **IP Network Quality Optimization 3.7**. Sources: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf); [AN Resources](https://www.tmforum.org/topics/an-resources/).
+
+### 5.13 HKT (Hong Kong) — an L4 loop in the central office, for energy
+
+A useful case because the autonomous loop is in **facilities**, not the network elements — an easy first win that no RAN or core team has to approve.
+
+IoT sensors feed a digital-twin/AI platform that controls computer-room air handlers against hot-aisle temperature, alongside solar panels, lithium storage, hot/cold aisle containment, free cooling, equipment re-classification to run at higher temperatures, and 10G-PON modernisation. HKT states this green network **can achieve AN Level 4 because it operates independently once the hardware and twin connections are established**. Energy-management solutions are installed in **more than 30 local central-office buildings**, and in **2023 HKT saved 21 million kWh** of electricity, against a target of cutting total energy consumption by 20% versus a 2018 baseline. Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf).
+
+### 5.14 Telecom Argentina — home Wi-Fi, and the ANTO operating model
+
+Two things to steal here.
+
+**The operating model.** Telecom Argentina created an **Autonomous Network Transformation Office (ANTO)** running an Agile, MVP-based method: *Discovery* (domain owners pitch high-impact use cases, effort and benefit assessed, prioritised list produced) → *Design* (processes, infrastructure, operating logic, improvement KPIs, and an explicit **target level of autonomy** agreed with every domain in the closed loop) → *Development*. Committing to a **target autonomy level per use case at design time** is the practice most operators skip.
+
+**The use case.** Home Wi-Fi complaint reduction, driven by a Wi-Fi Experience Index, executed through Telecom Argentina's **TAMBO** automation platform and **HaaS** platform with Google BigQuery: (1) non-optimal Wi-Fi channel detection and automatic channel change, (2) preventive CPE reboot on CPU/memory thresholds, (3) detection of unwanted factory resets with automatic SSID/password restore from backup. Results, measured as complaint calls where the action was applied versus not: **−9.7% (channel optimisation), −7.9% (preventive restart), −7.0% (Wi-Fi restoration)**.
+
+Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf).
+
+### 5.15 Singtel Group — how a group drives AN across OpCos
+
+The most useful governance case for any multi-country group (and for a national operator with multiple regional divisions). Singtel's OpCos and associates include **Optus (Australia), Bharti Airtel (India/Africa), Globe Telecom (Philippines) and AIS (Thailand)**, and it also sits inside the **Bridge Alliance** (35 member operators, 1bn+ customers).
+
+The mechanism: the **group defines the four AN Framework elements** (AN Map/process selection, ANL definitions, KEI framework, target architecture) and appoints an **AN coach** — AIS, the group's leader in incident management — who moderates each OpCo's ANL self-scores to keep them comparable, benchmarks the group, and shares reference designs. A lead OpCo pilots, then the others copy. The concrete proof: AIS's RAN CPRI risk-prevention use case was picked up by Telkomsel, which **significantly shortened its solution design and implementation time**.
+
+Source: [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf).
+
+### 5.16 Verizon — the most aggressive Western agentic programme
+
+- **Target:** Level 4 across all domains and use cases "in the near future," currently moving beyond L2/L3 conditional autonomy.
+- **Already in production:** closed-loop automation executed **more than 70 million network configuration changes autonomously in 2025**.
+- **Agentic layer:** a live hierarchy of permanent AI agents running 24/7 on the infrastructure. A master agent detects a localised anomaly and spins up specialised sub-agents to isolate the exact domain and element. **What took engineering teams hours is identified and resolved in under two minutes.** In prototype cycles on real customer-impacting issues, diagnosis that previously took **five to eight hours dropped to about 90 seconds**. The **radio component is targeted for production by end-2026**, transport and core to follow.
+- **Scale of enablement:** Anthropic's Claude Code deployed to **33,000 technology-team employees**.
+- **Architecture position:** Verizon states it is already **running multi-vendor AI orchestration applications simultaneously across live production platforms**, and calls O-RAN and ecosystem interoperability "non-negotiable."
+- **Governance quote worth reusing verbatim** (CTO Yago Tenorio): *"Humans are the owner of the agents, setting the guardrails, scopes and framework, and most importantly, the human is the source of training the agents with skills... Autonomous network takes the human out of the execution loop."*
+- Verizon has **18 ANLAV-certified assessors**.
+
+Sources: [Verizon, "Architecting network autonomy"](https://www.verizon.com/about/news/verizon-architecting-network-autonomy); [Light Reading](https://www.lightreading.com/network-automation/verizon-unleashes-ai-agents-in-the-network-but-keeps-humans-in-the-loop); [Fierce Network](https://www.fierce-network.com/cloud/verizon-we-are-pushing-hard-toward-level-4-autonomy-critical-segments); [RCR Tech analyst piece](https://rcrtech.com/analyst-angle/verizon-cognitive-automation/).
+
+### 5.17 T-Mobile US
+
+- **Received an ANLAV certificate at DTW Ignite, June 2026** — the first US operator on the public list.
+- **Stated vision (CTO John Saw):** *"Our vision is to build what we call an intent-based network, and part of building an intent-based network is turning the network into essentially a giant agentic AI platform where all the AI agents and every network element work together, collaboratively and adaptively, to optimize network performance."*
+- **Already running:** an AI-based self-organising network. During a January 2026 winter storm T-Mobile made **on the order of 30,000 antenna adjustments** purely to keep customers connected, and used AI to **adaptively power down cell sites** according to battery constraints.
+
+Source: [Fierce Network, MWC 2026](https://www.fierce-network.com/wireless/mwc-t-mobile-cto-talks-big-autonomous-network-ambitions).
+
+### 5.18 Comcast and AT&T
+
+- **Comcast:** EVP and Chief Network Officer Elad Nafshi described **200 edge compute centres capable of self-healing 77% of network events**, and AI chipsets close enough to the home to **pinpoint outside-plant faults with 99.2% precision**, with an Nvidia partnership to extend the edge platform. Source: [IEEE ComSoc Technology Blog, Network X Americas, 29 May 2026](https://techblog.comsoc.org/2026/05/29/network-x-americas-att-and-comcast-reveal-huge-ai-network-impacts-on-their-operations/) **[secondary]**.
+- **AT&T:** network CTO Yigal Elbaz described using proprietary foundation models to handle the volume of daily network changes and re-prioritising uplink capacity for AI-heavy traffic. AT&T is also the anchor account for Ericsson's Intelligent Automation Platform in its Open RAN programme. Same **[secondary]** source.
+
+### 5.19 TDC NET (Denmark) — the first independently validated Level 4
+
+Worth naming because it is the earliest clean data point. Ericsson's **Predictive Cell Energy Management** at TDC NET, **in production since May 2024**, automates radio-access energy-efficiency optimisation by reading per-site traffic profiles and trading energy savings against measured customer experience. It took **the first validated Level 4 result under ANLAV, with full marks**. TDC NET was also one of the six ANLAV pilot operators. Sources: [MapYourTech analysis](https://mapyourtech.com/challenges-in-achieving-tm-forum-level-4-and-above-autonomous-networks/) **[secondary]**; [TM Forum via Fierce](https://www.fierce-network.com/newswire/tm-forum-launches-first-industry-validation-autonomous-network-progress).
+
+### 5.20 e& UAE — the published L4/L5 blueprint
+
+e& UAE and TM Forum jointly released **"The Path to Full Autonomy: e& UAE's Strategic Blueprint for Network Transformation in the AI Era"** on 19 June 2026. Its "Autonomous Network DNA" has five pillars: **cross-domain intelligence; AI-native and vendor-agnostic operations; agentic and open-source enablement; end-to-end closed-loop automation; customer-centric AI**. Four business outcomes: **O&M efficiency, customer experience, energy consumption, service delivery speed**. Target: **progressive evolution to Level 4 by 2030, with the foundation for Level 5 self-evolving networks**. Source: [TM Forum newsroom](https://www.tmforum.org/news-insight/newsroom/e-and-tm-forum-announce-strategic-blueprint-for-autonomous-networks-in-the-ai-era). Sister operator **du (EITC)** has 10 ANLAV-certified assessors and is one of the first two operators exploring Nokia/AWS agentic network slicing.
+
+### 5.21 Gulf operators: Zain Kuwait and Ooredoo Kuwait
+
+Two directly comparable mid-size operators in the same market, both validated — an unusually clean benchmark to show a similar-sized operator.
+
+| | Zain Kuwait | Ooredoo Kuwait |
+|---|---|---|
+| RAN Fault Management | **3.9** (Jun 2026) | **3.5** (Nov 2025) |
+| RAN Energy Efficiency Optimization | **4.0** (Jun 2026) | **3.6** (Nov 2025) |
+
+Source: [TM Forum AN Resources](https://www.tmforum.org/topics/an-resources/).
+
+### 5.22 Others with published positions
+
+| Operator | Position | Source |
+|---|---|---|
+| **Reliance Jio** | ANLAV certifications in progress, per TM Forum's CTO. Its ODA/Open API programme (52 Open APIs, 5G core across 110+ data centres and 100 edge sites) delivered **−30% response time to network issues, −30% opex, −15% implementation cost**; won TM Forum's 2025 Excellence Award for ODA implementation | [RCR Wireless](https://www.rcrwireless.com/20260519/carriers/road-to-level-4-point-solutions-wall-to-wall-autonomy-tm-forum); [TelecomTalk](https://telecomtalk.info/jio-achieves-30percent-cost-reduction-oda-implementation/1001417/) |
+| **Telstra**, **Telenor** | Spoke at the DTW Ignite 2026 AN Leadership Forum on industry-scale AN deployment; Jio, Telefónica and Telenor fielded teams in the AN Level 4 Hackathon | [TM Forum](https://www.tmforum.org/news-insight/newsroom/autonomous-networks-leadership-forum-spotlights-level-4-shift) |
+| **NBN Co** (Australia) | ANLAV **Service Assurance — Individual Services 4.0**, Jun 2026 | [AN Resources](https://www.tmforum.org/topics/an-resources/) |
+| **Globe Telecom** (Philippines) | ANLAV **RAN Fault Management 3.2**, Nov 2025 | as above |
+| **Entel Perú** | ANLAV **RAN Energy Efficiency 3.4 (partial)**, Jan 2026 — the first Latin American entry | as above |
+| **Rakuten Mobile** (Japan) | ANLAV **RAN Energy Efficiency 4.0 (partial)**, Feb 2026; 9 certified assessors | as above |
+| **SoftBank** (Japan) | ANLAV certificates Nov 2025 and Jun 2026; 15 certified assessors; anchor operator for Nvidia AI-RAN | as above; [Huawei/industry coverage] |
+| **LG Uplus** (South Korea) | ANLAV certificates Nov 2025 and Jun 2026; **24 certified assessors**. With Huawei's 5G ITA solution: automatic neighbour planning and optimisation raising **coverage-optimisation efficiency fivefold**, and beam adaptation to population/traffic improving **poor-QoE user experience by 10%** | [AN Resources](https://www.tmforum.org/topics/an-resources/); [Huawei ADN](https://carrier.huawei.com/en/adn) |
+| **DNB** (Malaysia), **True** (Thailand), **Indosat Ooredoo Hutchison** (Indonesia), **China Unicom** | ANLAV certificates, Nov 2025 / Jun 2026 rounds | [TM Forum](https://www.tmforum.org/news-insight/newsroom/tm-forum-accelerates-industry-momentum-toward-autonomous-networks) |
+| **One NZ** | Trialling Google Cloud autonomous network agents that manage **voice core and OSS**, moving beyond monitoring to active execution — independently rerouting traffic or resetting network settings to restore call quality on detection of a drop | [Google Cloud](https://cloud.google.com/blog/topics/telecommunications/autonomous-networks-at-mwc-2026) |
+| **du (UAE)** and **Orange** | First two operators exploring Nokia + AWS **agentic AI-powered intent-based 5G-Advanced network slicing** in live networks | [Nokia](https://www.nokia.com/newsroom/nokia-and-aws-showcase-industry-first-agentic-ai-powered-network-slicing-with-du-and-orange/) |
+| **MasOrange** (Spain) | Pilot with Google Cloud and NetAI on **GraphML-based AIOps**; separately holds TM Forum-certified L4 for IP network optimisation | [Google Cloud](https://cloud.google.com/blog/topics/telecommunications/autonomous-networks-at-mwc-2026) |
+| **Telecom Malaysia** | Co-participant with China Mobile, China Telecom and China Unicom in the **autonomous computing force network** Catalyst (intent-driven scheduling of compute + network resources), a 2024 Outstanding Catalyst award winner | [TM Forum AN Journey Guide](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf) |
+| **Viettel** | 23 ANLAV-certified assessors — third-highest of any operator, with no published validation yet | [AN Resources](https://www.tmforum.org/topics/an-resources/) |
+| **SK Telecom** | 10 ANLAV-certified assessors | as above |
+| **Turkcell**, **Türk Telekom** | Named repeatedly in RAN automation/SON vendor references; no public ANLAV validation found | see §12 |
+
