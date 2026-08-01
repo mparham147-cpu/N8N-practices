@@ -1015,3 +1015,328 @@ All accessible from the [TM Forum AN Resources page](https://www.tmforum.org/top
 - **Linux Foundation**: **OpenAN** (autonomous networks, A2A-T runtime), **Nephio** (Kubernetes-native intent for telco workloads), ONAP, Sylva, Anuket, CAMARA.
 - **Data-plane modelling**: **OpenConfig** and **OpenROADM** over **NETCONF / RESTCONF / gNMI** — the practical prerequisite for any closed loop that has to write to a device.
 
+
+---
+
+## 9. The business case: numbers you can quote
+
+### 9.1 The five anchors for a ten-minute CFO conversation
+
+| Claim | Figure | Source |
+|---|---|---|
+| The cost base you are attacking | **Network operating costs reach up to ~20% of revenue** for major operators, largely because much of the operation is manual | BT Group's Reza Rahnama at AWS re:Invent 2025, via [TelcoTitans](https://www.telcotitans.com/btwatch/bt-seeks-to-bring-self-healing-network-vision-to-life-with-a-little-help-from-aws/9974.article) |
+| Network opex reduction from AI-driven operations | **15–30%** | [McKinsey, *Issue Brief: AI-driven telecom networks*, 27 Feb 2026](https://www.mckinsey.com.br/industries/technology-media-and-telecommunications/our-insights/issue-brief-ai-driven-telecom-networks) |
+| Annual value for an average CSP (US$15.6bn revenue) | **~US$794m ≈ 5% of revenue**, of which **~30% is only unlockable at Levels 4–5** | [STL Partners for Nokia, 2024](https://www.nokia.com/asset/i/214230/) |
+| Payback and return | **ROI 1.7×–3.4×, payback 1.5–2.9 years**, on an average **US$87m** five-year investment for **US$150–300m** opex savings | [Capgemini Research Institute](https://www.capgemini.com/insights/research-library/autonomous-networks/) |
+| What the neutral body actually observes | **30% MTTR improvement, 15% fewer tickets** — "we're not talking about two percent or five percent" | George Glass, CTO TM Forum, [RCR Wireless, May 2026](https://www.rcrwireless.com/20260519/carriers/road-to-level-4-point-solutions-wall-to-wall-autonomy-tm-forum) |
+
+**Be deliberate about the gap between the last two rows.** Analyst modelling says 15–30% opex; the industry body's observed reality is 30% MTTR and 15% fewer tickets. Build the case on the lower band and treat the analyst top end as upside. Commentary on the McKinsey brief notes that the workflow redesign needed to realise those numbers is an **18–24 month** exercise *after* deployment, so a business case promising 30% in year one will miss budget.
+
+### 9.2 Analyst detail worth having in the appendix
+
+**McKinsey** (27 Feb 2026) — the most CFO-usable set available:
+
+| Category | Figure |
+|---|---|
+| Greenfield rollout capex | **−10–20%** |
+| Upgrade capex | **−15–35%** |
+| Annual capex reallocated away from low-ROI interventions | **20–30%** |
+| Total network opex | **−15–30%** |
+| Troubleshooting tickets | **−30–70%** |
+| Network operations centre costs | **−55–80%** |
+| Mean time to repair | **−30–40%** |
+
+Mechanism for the capex numbers: ML models and digital twins simulate thousands of rollout and upgrade scenarios before capital is deployed, estimating impacts on customer experience, traffic evolution, churn, ARPU and competitive moves. McKinsey's conclusion: *"Operators that industrialize AI end-to-end can materially outperform peers on ROIC, EBITDA resilience, and long-term strategic optionality."*
+
+**Capgemini Research Institute** — the best-structured single investment case (survey of 435 telco professionals, 113 large CSPs, plus 22 senior executive interviews):
+
+- **Already realised** over two years: **20% improvement in operational efficiency**, **18% reduction in network opex**, **71% of operators reduced energy consumption** (expecting 30% GHG reduction over five years)
+- **Projected**: **US$87m** average five-year investment → **US$150–300m** opex savings → **ROI 1.7×–3.4×**, **payback 2.9 years (conservative) to 1.5 years (optimistic)**
+- **Maturity**: **84% of operators at L1/L2**; **61% aim for L3 or higher by 2028**; only **16%** expect L4 and **1%** L5 within five years
+- **Organisation**: only **17%** have a comprehensive AN transformation strategy with defined goals and timelines; **51%** have a roadmap covering only the next one to two years; only **15%** have appointed a dedicated autonomous-networks leader (a further 31% are recruiting one)
+
+Virgin Media O2's Paul Kells, quoted in the same report: *"We have a three-year and a five-year network-transformation plan to have an intelligent network that's intent-based, using AI/ML. The design aims to minimize build and run cost per bit to mitigate traffic growth and rise in input costs, in particular labor and energy. We aim to reach Level 4 in five years."*
+
+**STL Partners for Nokia** (September 2024) — modelled across 44 processes for an average converged operator:
+
+- **US$300m/year capex savings + US$350m/year opex savings + US$144m/year revenue uplift = ~US$794m/year ≈ 5% of revenue**
+- **Revenue uplift is 18% of the total benefit** — do not present this as a pure cost play
+- **~30% of the total benefit is only unlockable at Levels 4 and 5.** This single sentence is the justification for not stopping at L3
+- STL's own caveat: the numbers are "potentially underestimated because [the model] does not fully capture the upside opportunities in terms of new service development and downside risks of stalling at Level 3," and "some numbers have been iterated based on industry conversations"
+
+**Appledore Research**:
+- Agentic AI spending in telecom **US$92m (2025) → US$6.2bn (2030)**, ~60% concentrated in service management and customer care
+- By 2030, agentic AI projected to unlock **up to US$60bn in operational cost savings** globally, on an investment thesis of allocating just **0.4% of current operating expenses** (top-100 operators: US$1.75tn revenue, US$1.38tn opex in 2024)
+- Network Automation Software market **US$7.1bn (2026) → US$11.7bn (2030)**
+- Named early adopters achieving "significant, measurable outcomes": **BT Group, NTT DOCOMO and Orange**
+
+**Omdia** transport-network study (November 2025, 80 respondents, with Ciena and Cisco):
+- **70% of operators are at Level 2 or earlier** in transport; **23%** at Level 3; fully manual just 9%
+- In three years: **56% expect L3+**, **26% expect L4**
+- **47% already use some AI in production** for specific tasks, but only **15%** are scaling across multiple use cases
+- Expected benefits, by share selecting: reduced human error **48%**, faster troubleshooting **48%**, opex savings **40%**, capex reduction only **16%**, faster onboarding only **6%**
+- **Leading concern about agentic AI: accuracy and reliability of output (45%)**
+
+**Heavy Reading / Omdia AIOps survey**: **>74% plan to deploy AI agents across multiple network operations processes within two years**, but reactive/proactive assurance and open-loop automation lead (**42–45% within one year**) while closed-loop automation, planning and orchestration lag (**33–36% within one year**). Their conclusion: *"Operators are likely to deploy low risk use cases to prove trust before agentic systems... evolve to support end-to-end automated tasks."*
+
+**GSMA Intelligence, Global Mobile Trends 2026**:
+- *"More than two thirds of operators have still not progressed past Level 2 autonomy."* **2030 remains the target for Level 4.**
+- Where operators say agentic AI would be most valuable: automated customer complaint resolution **57%**, autonomous fault resolution **54%**, customer experience prediction **52%**, predictive network health scoring **48%**, end-to-end incident management **46%**, cross-layer root cause analysis **44%**, dynamic SLA enforcement **32%**
+- GSMA's own 2026 framing: *"Network autonomy is an imperative in 2026. Opex reduction efforts must move beyond incremental automation. **Most network automation efforts have been siloed, so opex reductions have not achieved desired levels.** Operators need to shift to cross-domain efforts that will deliver real outcomes. Business as usual is no longer an option."*
+
+**Nvidia State of AI in Telecommunications 2026** (vendor-commissioned, so discount accordingly, but the direction is striking): **89% of telcos plan to boost AI spending in 2026** (up from 65%); **the top AI use case for ROI is autonomous networks at 50%**, ahead of customer service (41%); **88% report being between Levels 1–3**; **77%** expect AI-native networks before 6G.
+
+**TM Forum's own AN priority data** ([regional guide, June 2025](https://info.tmforum.org/rs/021-WLD-815/images/TM_Forum_-_A_regional_guide_to_autonomous_networks_progress.pdf)): **62% rank Mobile RAN as a high priority** for AN implementation, consistent across regions; **fault management is the primary process priority in every region**; **23% are on a roadmap to Level 4**; reducing O&M cost is the top-rated driver everywhere.
+
+### 9.3 The operator-reported results table
+
+The numbers you should actually put on a slide, because each has a named operator behind it. Ordered by how directly they map to a budget line.
+
+| Operator | Result | Domain |
+|---|---|---|
+| **Verizon** | **85% of network issues resolved autonomously**; **>$200m energy savings**; **70m+ autonomous config changes in 2025**; diagnosis **5–8 hours → ~90 seconds** | Cross-domain |
+| **AT&T** | **3.1m unnecessary field dispatches prevented** and **>12m hours of customer downtime avoided** in a year | Field ops / assurance |
+| **China Mobile** | **80% reduction in major network faults**; **6,000 person-years/year** saved; **>8bn kWh/year**; Guangdong IP MTTR **−50%**, Xinjiang core MTTR **−87%**, Xinjiang complaint handling **−65%** | Cross-domain |
+| **China Telecom** | ROE **6.41% → 6.93%**; **>1bn kWh/year**; IP change-risk prevention accuracy **+80%**, expected to avoid **>$140m/year**; **>900 "digital employees"**; fault handling **+30%** | Core, IP, NOC |
+| **China Unicom** | **1.5m complaint diagnoses/month at 80% one-time resolution**; energy saving on **98% of base stations**, **>40m kWh/month** | Care, energy |
+| **NTT DOCOMO** | **>50% reduction in response time** for complex failures; **~80% reduction in 5G core design and deployment time** | Core, NOC |
+| **Comcast** | **~77% of network events self-healed** across ~200 edge compute centres; outside-plant faults located to **99.2% precision** | Access, edge |
+| **Cirion** | **90–92% alarm compression** across 105,000 km of fibre in 7 countries | Transport / NOC |
+| **T-Mobile US** | **~30,000 automated antenna adjustments in 3 days**; **68% of impacted customers reconnected within 1 hour, 98% within 8 hours** | RAN, resilience |
+| **Deutsche Telekom** | Event management **hours → ~1 minute (>95%)**; **>100 autonomous remediations** in month one; Carnival: 611 sites monitored, **only 5 adjusted** | RAN |
+| **MTN South Africa** | Fault demarcation **one day → five minutes** across 12,000+ IP RAN and 200+ optical sites | IP + optical |
+| **stc** | Fault demarcation **2 hours → 15 minutes**; **5+ portals → 1**; **80% of manual change breakpoints removed** | Core, change mgmt |
+| **DNB Malaysia** | Network **MTTR −54%**; world-first validated **L4** in service assurance | Core / assurance |
+| **Indosat Ooredoo Hutchison** | **~40% of alarms resolved without humans**; NOC efficiency **+20%**; MTTR **−15%**; **~$2m/year savings** + **$0.5m retained revenue**; capex **−22%** with **~$10m capex saved** via AI planning | Cross-domain |
+| **Vodafone** | MTTD **−90%**; **>50% of diagnosis and troubleshooting automated**; repeat field visits **−28% (targeting 35%)**; **~10 min less engineer time per incident** | NOC, field ops |
+| **Vodafone Oman** | Security incidents contained **1 hour → under 10 minutes**; **8 analysts → 3**; **8,000+ analyst hours/year returned** | Security ops |
+| **AIS** | **38,321 MWh/year** and **19,157 tCO2e/year** saved; CX **+10%**; traffic loss **−90%** in extreme scenarios; efficiency **+20%** | RAN, energy, CX |
+| **Telkomsel** | Fronthaul fault prediction **>80% accurate** against **~70% of all fault tickets**; traffic loss **−12.6%**; CX index **+14.7%** | Fronthaul, RAN |
+| **Telefónica** | **12 fully operational L4 use cases**; flapping impact **−70%**; analyses **80% faster**; capacity issues **−40%**; high-load sites with widespread impact **−90%** | Planning, IP, core, transport |
+| **Orange** | **>€300m of data-and-AI value in 2025**, targeting **€600m/year by 2028** | Group-wide |
+| **Telstra** | **30% faster time to market** and **20% opex reduction** in 5G network slicing | Slicing |
+| **Jazz (Pakistan)** | **40% reduction in dropped calls**; **55% of voice incidents resolved automatically** | Voice / core |
+| **China Mobile Fujian** | Labour cost **−25%**, field work orders **−34%**, optimisation cycle **−70%**; event guarantee **1,200 → 300 person-hours** | RAN optimisation |
+| **HKT** | **21m kWh saved in 2023** across 30+ central offices | Facilities energy |
+| **Telecom Argentina** | Wi-Fi complaint calls **−9.7% / −7.9% / −7.0%** across three sub-use-cases | Home broadband |
+| **Chunghwa Telecom** | Automated fixed-broadband rate upgrades benefiting **1.16m users** | Fixed access |
+| **Jio Platforms** | **−30% response time** to network issues, **−30% opex**, **−15% implementation cost** from ODA/Open API adoption | OSS / cross-domain |
+
+### 9.4 Vendor-claimed aggregates — usable, but label them
+
+- **Ericsson Operations Engine** portfolio averages (no named operator): network unavailability **−18%**, customer complaints **−32%**, truck rolls per node **−47%**, energy **−3–8%**, MTTR **−42%**, **100% SLA compliance for premium slices**; ~80% of operational tasks have some automation embedded, across 61 countries and 82 operating companies ([Ericsson](https://www.ericsson.com/en/managed-services)).
+- **Nokia Autonomous Networks Agent Library** (23 June 2026): **60–80% productivity gains** from automating troubleshooting, RCA and event triage ([Nokia](https://www.nokia.com/newsroom/nokia-advances-autonomous-networks-portfolio-with-upgraded-agentic-ai-capabilities-dtw26-a/)).
+- **Nokia + Google Cloud**: operators "will be able to slash network problem-solving times by **50% to 80%**" — forward-looking.
+- **Huawei AUTINOps** (MWC 2026): **>20 AI agents**; core-network AN L4 can reduce **MTTR to under 15 minutes in certain scenarios** ([Huawei](https://www.huawei.com/en/news/2026/3/mwc-ai-solution)).
+- **Anonymised Tier-1 EMEA operator** in the STL/Nokia report: *"We've seen a 75% reduction in total incidents in 10 years and have had zero A-severity incidents in 8 years."* Striking, but unattributable — do not put it on a slide as a benchmark.
+
+---
+
+## 10. Objections you will hear, and how leading operators answered them
+
+### 10.1 What operators themselves say is hard
+
+From TM Forum's benchmark survey, 125 individuals at 80 companies ([15 April 2026](https://inform.tmforum.org/features-and-opinion/how-telcos-worldwide-are-implementing-an)):
+
+| Barrier | Very challenging | Somewhat challenging |
+|---|---|---|
+| **Cross-domain integration complexity** | **60%** | 35% |
+| Lack of budget / competing capex priorities | **>50%** | — |
+| Legacy software processes not suited to AI experimentation | **>50%** | — |
+| No clear end-to-end architecture or path to L4 | **44%** | 44% |
+| Lack of AI/AN skills | 36% | — |
+| Key technologies lacking maturity | 33% | — |
+| Lack of scaled AN use cases | 32% | — |
+
+| Data barrier | Very challenging | Somewhat challenging |
+|---|---|---|
+| **Data quality** | **61%** | — |
+| Data residing in separate silos | 45% | 45% |
+| Data security | 33% | — |
+| Regulation | 33% | — |
+| Lack of a data strategy supporting AN | 33% | — |
+
+**Skills is not the binding constraint. Architecture and data are.** That reframing alone usually changes the shape of the conversation with a CTO.
+
+### 10.2 Objection by objection
+
+**"If we bolt agents onto our OSS we get autonomy."**
+No. TM Forum's CTO, verbatim: *"If you leave your legacy and just start putting agents on top, you will not get to level four. You will automate your existing practices. **You'll get faster horses, but you won't get tractors.** A lot of our members are like, 'I've got a little money, and so I'll train my horses'"* ([RCR Wireless, 20 May 2026](https://www.rcrwireless.com/20260520/carriers/universal-blueprint-snowflake-telcos-ai-revolution)). The corollary: **China Mobile restructured 31 core workflows and eliminated 45% of manual and sequential tasks before claiming L4.** Budget the workflow redesign, not just the tooling.
+
+**"We can't let a machine change our production network."**
+Nobody is asking you to, all at once. Four documented mechanisms, each with a named operator behind it:
+
+1. **Bounded micro-models per domain.** TM Forum's approach is not one model for the whole network but *"bounded micro-models, each responsible for a defined domain... I can be sure that the AI that's functioning here is safe. **It's not trying to control the world, it's just controlling this little bit here.**"*
+2. **Digital-twin validation before live action.** *"Before any AI-derived reconfiguration reaches a live network, it is tested against a virtual replica. I'm not doing something for the first time... I'm doing something that actually is a tried and tested pattern."* This is not theoretical: **DNB's TM Forum-validated Level 4 system uses digital twins to test resolutions before applying them.** Omdia reaches the same conclusion for transport.
+3. **A widening automation boundary.** BT: *"Each use case begins with agent recommendations reviewed by human operators before execution. **As confidence builds through validated outcomes, the automation boundary gradually expands**."* Verizon sequences the same way — radio into production end-2026, transport and core to follow, human-supervised throughout.
+4. **Blast-radius limits, demonstrated.** Deutsche Telekom's Carnival deployment: **611 sites monitored, 5 adjusted.**
+
+Sources: [TelcoForge on George Glass](https://telcoforge.com/news/networks/tm-forum-cto-ai-poses-challenge-to-autonomous-networks/); [ZenML on BT/AWS](https://www.zenml.io/llmops-database/autonomous-network-operations-using-agentic-ai); [Deutsche Telekom](https://www.telekom.com/en/media/media-information/archive/mindr-ai-agents-in-the-network-1102724).
+
+**"Everything has to be an agent now?"**
+No, and saying so builds credibility. Glass again: *"At the moment, it's almost like '**The answer's an agent! What was your question?**' If I'm trying to make a decision that's got two outcomes, A or B, agentic is not needed. **I don't need to pay for tokens to make that.** A rules-based decision or a data-driven decision is perfectly valid."* The division of labour he recommends: **generative AI** translates intent into service parameters, **predictive ML** does pattern recognition and anomaly detection, **agentic AI** makes and executes decisions **within very specific bounds**. NTT DOCOMO implements exactly this: deterministic automation for failures with established procedures, agents only for complex failures without predefined solutions.
+
+**"We're multi-vendor, so this won't work for us."**
+Three counters. **Verizon** states it is *"already running multi-vendor AI orchestration applications simultaneously across live production platforms"* and calls open standards *"non-negotiable."* **China Mobile** runs autonomous fault management on **both Huawei and ZTE kit** in Guangdong and Xinjiang. And the industry is organising around the problem: the **Ericsson–Nokia R1 rApp cross-listing** (March 2026), **OpenAN/A2A-T** from Huawei and China Mobile, and TM Forum's abstraction work — *"whether you're trying to correct an IP router from Ericsson or Huawei; the instruction is the same."*
+
+**"Our data isn't good enough."**
+Correct, and that is the project. Data quality is the top-rated data barrier at **61% "very challenging."** Every leader dealt with it first: **AT&T reorganised 10 petabytes** of logs, alarms, dispatch tickets and outage details before the platform predicted reliably. **BT built a Data-Driven Operations unified data layer** before any agent. **Orange built a "data democracy"** where marketing can read network performance and network engineers can read complaint data. **Verizon, BT and DOCOMO all built a topology graph**, and Verizon's CTO explains why it is a *safety* mechanism, not just a data asset: the graph tells an agent that *"if I do X in element one, then A, B, C are going to get affected."* Sequence the data spine before the algorithm; the alternative is capping at L2 regardless of the AI on top.
+
+**"This is about cutting jobs."**
+The published record supports an **avoided-cost** framing far better than a headcount-reduction one. Vodafone: automation *"helped us break the connection"* between growing complexity and ever-greater operational resource — *"CIAS has been a major factor in **stopping a huge payroll explosion**"* — and **over 50 operations staff were retrained** into data science, data engineering and agile development. AIS's driver was explicitly *"without increasing the size of the team."* Orange's CEO Christel Heydemann: at this stage the technology is *"really far from replacing humans,"* and she thinks *"it will never actually replace humans, or it should not replace humans."* Verizon's CTO reframes the role: *"Humans are the owner of the agents, setting the guardrails, scopes and framework, and most importantly, the human is the source of training the agents with skills."*
+
+**If you operate in a unionised environment**, there is now a contractual template. The **2026 CWA–AT&T agreement** includes a letter of understanding confirming that **AI is covered by Article 26 "Technological Change"** when it impacts bargaining-unit employees, commits the parties to **meet twice a year** on AI impacts, sets a **30-calendar-day advance notice** requirement for planned major technological changes, and creates a **joint committee on technological change** ([CWA 2026 TA Summary](https://cwa4900.org/wp-content/uploads/2026/02/2026-TA-Summary.pdf)).
+
+**"Nobody has actually reached Level 4, so why bother?"**
+Correct, and the honest version is stronger than the hype. **The industry average is 1.5–2.1. Only ~4% of operators are at L4 overall. Orange publicly committed to L4 by 2025 and missed.** But: **~100 ANLAV certificates** have been awarded to **24+ operator groups in 19 countries** for specific scenarios; **20% of operators expect L4 or above by 2027 and 81% by 2030**; and **75% are increasing investment this year.** The argument is not "everyone has arrived." It is "the scoring system, the scenario menu, the solution packs and the validation service all now exist, your peers are being certified, and the operators who started with a unified data layer are the ones clearing Level 3."
+
+**"The savings numbers look too good."**
+They probably are, for year one. Say so first. The gap between analyst modelling (15–30% opex) and TM Forum's observed reality (30% MTTR, 15% fewer tickets) is real, and the redesign lag is 18–24 months. GSMA Intelligence is blunt about 2025: *"**High-profile agentic disappointment.** In many instances, the value they delivered was questionable, failing to match industry hype."* GSMA also notes that *"the automation of many network management functions is mature, so **AI is not always a necessity**."* Quoting the sceptics yourself is what makes the rest of the pitch credible.
+
+---
+
+## 11. A concrete adoption plan
+
+Synthesised from what operators actually did, not from a vendor methodology. Every step maps to a documented precedent.
+
+**Step 0 — Fix the unit of measurement before anything else.** Adopt the TM Forum scenario as your unit: *one operation flow on one network domain*. Stop talking about "our autonomy level." Unitel Mongolia's CTO puts the principle plainly: *"We believe if we cannot measure we cannot improve."* e& UAE went further and **aligned to TM Forum's effectiveness measurement framework before contracting any technology.**
+
+**Step 1 — Run the assessment, per department.** Use **ANLET (GB1059 / GB15xx)** questionnaires for each candidate scenario to establish a baseline per department. This is cheap, it is standardised, and it converts an argument into a number. More than 30 operators have run it. Get people through the **AN Levels Skill Path** so you can do this in-house — note that Vodafone Group has 24 certified assessors, LG Uplus 24, Viettel 23, Verizon 18.
+
+**Step 2 — Pick scenarios by value *and* by where you are in the build cycle.** Choose from TM Forum's **22 high-value scenarios**. The consensus first picks, in order of published evidence:
+
+1. **RAN energy efficiency optimisation** — deterministic, meterable in kWh, low blast radius, and the only scenario with multiple validated 4.0 results (Zain Kuwait, Rakuten, AIS; Ericsson/TDC NET took the first-ever validated L4 here).
+2. **Fault management**, starting in the domain with the most tickets. 62% of operators rank RAN highest; fault management is the top process priority in every region.
+3. **Complaint handling / service assurance for individual services** — three operators hold 4.0 (NBN Co, Telkomsel, AIS).
+
+Then apply George Glass's lifecycle test: **China Mobile skipped planning automation because its 5G network was already built, and is saving it for 6G. If you are still building or densifying, planning automation is worth more to you than it was to the industry leader.** Telefónica's 12 L4 cases skew heavily towards **planning and change management**, proving that "safe" high-value scenarios exist outside assurance.
+
+**Step 3 — Build the data spine and the topology graph before the models.** This is the step everyone skips and everyone regrets. AT&T reorganised 10 PB first. BT built a unified data layer first. Orange built a "data democracy." Verizon, BT and DOCOMO all built topology graphs, because the graph is what lets an agent reason about consequence. **Where inventory is wrong, autonomy caps at L2 no matter what you buy.** Run two parallel threads: modernise the underlay to streaming telemetry (gNMI) and model-driven write access (NETCONF/RESTCONF over OpenConfig/OpenROADM) on its own multi-year schedule, while the autonomy programme works on whatever subset is *already* observable — and **deliberately exclude the parts too legacy to instrument.**
+
+**Step 4 — Instrument, then hand over the Decision step last.** The gating dimension is almost always **Decision**, and the blocker is trust rather than capability. Follow BT's pattern: **agent recommendations reviewed by humans → automation boundary widens as validated outcomes accumulate.** Follow DOCOMO's partition: deterministic automation for known failure modes, agents only for the novel ones. Follow Verizon's sequencing: one domain into production at a time.
+
+**Step 5 — Build the safety apparatus as a deliverable, not an afterthought.** Digital-twin validation before any change reaches production; explicit rollback; blast-radius caps; full action-and-outcome logging for audit; explainability as a named requirement. Read **ETSI GS ZSM 009-2** on closed-loop governance before you read anything about analytics. If you are deploying agents with tool access, look at the **IPOE model — Identity, Policy, Observability, Evidence** — from the Zero-Trust Agents Catalyst championed by Orange, Telefónica, Telstra and Vodafone.
+
+**Step 6 — Plan for conflicting loops now, not later.** At L4 several loops run at once and an energy loop and an experience loop will pull against each other. ETSI ZSM's answer is a **goal hierarchy** — a superior loop delegates non-conflicting goals downward, a subordinate escalates when it cannot meet one. Nine operators are working on this together in a Catalyst; do not invent your own.
+
+**Step 7 — Change the organisation deliberately.** The role changes are documented, not speculative: Vodafone created a **Head of Digital & Zero Touch Operations** and retrained 50+ operations staff; Orange created an **AI for Networks VP**; IOH created a **VP Head of Operations Transformation & Analytics**; BT says plainly it needs *"software engineering teams and AI engineering teams operating mobile networks."* Telecom Argentina's **Autonomous Network Transformation Office (ANTO)** is the best-documented governance vehicle, with a three-stage Agile method — Discovery, Design, Development — where **a target autonomy level is agreed per use case at design time**, with every domain in the closed loop present. That single practice is the one most operators skip.
+
+**Step 8 — Validate externally, then replicate.** Submit for **ANLAV** on your first completed scenario. The scenario packs cost **$4,960–$7,760** — trivial against the programme, and it converts an internal claim into an industry-recognised one you can put in a board pack and a vendor contract. Then copy the blueprint to the next scenario. Singtel's group model shows how to industrialise the copying: the group defines the four framework elements, an **AN coach** (AIS) moderates every OpCo's scores so they are comparable, a lead OpCo pilots, the rest replicate. AIS's CPRI risk-prevention use case travelled to Telkomsel this way and **significantly shortened Telkomsel's design and implementation time**.
+
+**Step 9 — Write autonomy into procurement.** Concrete asks, each backed by precedent in this document:
+- Require **ANLAV validation of a named scenario in a named domain** as an acceptance criterion — not "autonomy," and not a vendor self-assessment.
+- Contract on **SLA-compliance percentages**, following the documented 70%→100% precedent, rather than on automation volume. Verizon's own CTO distinguishes 70 million programmatic loops from autonomy; paying for loop volume buys the wrong thing.
+- Require **digital-twin pre-validation and rollback** as delivered capability, citing DNB.
+- Require **per-use-case autonomy levels with a documented widening procedure**, citing BT.
+- Require **full action-and-outcome logging** and **explainability** as named deliverables, citing RAN Guardian and MINDR.
+- Require **open interfaces and multi-vendor operation**; "not possible" is not an acceptable answer given Verizon and China Mobile.
+- Plan a **transfer-of-ownership milestone** from integrator to your own team, as Vodafone did with Celfocus.
+- Give the union **30 days' notice and a standing biannual forum** if you are in a represented environment, per the CWA–AT&T template.
+
+**Step 10 — Join the pre-competitive work rather than reinventing it.** The **TM Forum Autonomous Networks project** and its Catalysts, the **"L4 is ON"** initiative (TM Forum, Huawei, Telefónica, Orange and others, March 2025), **OpenAN** under LF Networking, and the ANLAV skill path. GSMA's summary of the pattern that works is two lines long and worth repeating to a steering committee: *"**A use-case driven approach to autonomous networks is needed — start small, scale smart.**"* and *"**Going it alone is not an option.**"*
+
+---
+
+## 12. Not verified / treat with caution
+
+Stated explicitly so that nothing in the tables above is quietly load-bearing on a weak source.
+
+1. **Contradiction on China Mobile's labour saving.** China Mobile's own executives say **6,000 person-years annually**; TM Forum's write-up of its CEO's Innovate Asia keynote reports **"6,000 hours of employee work per year"** — three orders of magnitude apart. The operator's own figure is more likely correct. Do not present either as settled.
+2. **T-Mobile Winter Storm Fern recovery timing.** CTO John Saw cites **68% within one hour**; a network SVP is quoted as **90% within three hours**. Both agree on 98% within eight hours. Not necessarily inconsistent, but they are used interchangeably in coverage.
+3. **Some Telefónica per-loop percentages** (70% flapping reduction, 80% faster analyses, 40% fewer capacity issues, >90% reduction in high-load sites, 5% latency improvement) come from [tecknexus](https://tecknexus.com/telefonica-level-4-network-automation-achievements-with-ai-digital-twin/), a secondary source. Telefónica's own 18 February 2026 press release lists the 12 L4 use cases with **no percentage benefit figures at all**.
+4. **AIS's "80–90% traffic-loss reduction in extreme scenarios."** The 90% figure appears in the TM Forum AN Journey Guide; an 80% variant appears in Mobile World Live **partner content**, which is operator/vendor-supplied marketing rather than independent reporting.
+5. **Vodafone Oman's Zero-Touch SOC numbers and Vodafone's CSOC n8n figures** come from a trade article and a Substack analysis respectively — plausible and specific, but not primary operator disclosures.
+6. **AT&T's "~700,000 AI-driven network changes per day"** and AT&T's explicit "Level 4" target circulate widely in trade coverage but I could not confirm a dated primary AT&T source. The EEIM figures in §5.24 are better attributed and should be used instead.
+7. **Comcast's Janus platform outcomes and its agentic fibre-cut rerouting trial** are reported in conference coverage rather than a dated Comcast permalink. The 200 edge centres / 77% self-healing figure is the better-attributed one.
+8. **Claro Colombia's "~30% of resolution workflows automated"** was reportedly visible only on a TM Forum staging URL. Treat as provisional.
+9. **"Huawei claims L4 ADN deployments with 130+ operators."** Vendor-claimed aggregate with no scenario scoping; not usable as evidence of 130 autonomous networks.
+10. **Market-sizing figures** for "the autonomous networks market" from Mordor, Grand View, Fortune Business Insights, Technavio and MarketsandMarkets are **deliberately excluded**. Their totals for the same market and year differ by multiples with no reconcilable methodology, and they will not survive CFO scrutiny.
+11. **Truck-roll and energy percentages attributed to Telefónica and TELUS in third-party market reports** could not be traced to operator disclosures. The only TELUS AI energy figure I could verify from TELUS itself is **~12% electricity reduction in a small data-centre pilot** with the Vector Institute.
+12. **Operators with no public autonomy position found**, despite searching: WOM Chile, Oi, Antel, Altice USA (note: **Altice Labs of Portugal is a different company** and does publish AN work — do not conflate them), Millicom/Tigo, Movistar Chile, Telcel, and the Iranian operators (MCI/Hamrahe Aval, Irancell, Rightel, TCI). Absence of a published position is not evidence of absence of a programme.
+13. **Orange Pikeo.** Frequently cited as Orange's fully autonomous cloud-native experimental network, and it does appear in Orange's own narrative as the innovation vehicle that preceded the Network Integration Factory, but I did not land a primary Orange page for it in this pass.
+14. **Energy-saving percentages generally are the most abused metric in this field.** Published figures differ in denominator (radio unit power only, whole site including cooling, or whole network), scope (a few sleeping cells at 3am vs. a fleet average), baseline (against an un-optimised network vs. one already running basic sleep features) and duration (a one-week trial vs. an annualised production figure). A "30%" and a "6%" claim may describe the same technology. Always ask for denominator, scope, baseline and duration.
+15. **Alarm-reduction percentages have the same structural problem.** An 80–95% reduction says as much about how noisy the input stream was as about the algorithm. Operators with the worst fault management report the most impressive reductions.
+
+---
+
+## 13. Link index
+
+**TM Forum — the core references**
+- [Autonomous Networks Mission](https://www.tmforum.org/missions/autonomous-networks)
+- [AN Resources — levels, the ANLAV validation table, and the standards library](https://www.tmforum.org/topics/an-resources/)
+- [AN solution packs — the scenario catalogue, ANLET/ANLAV and prices](https://www.tmforum.org/oda/solutions/anl-solution-packs)
+- [AN Level 4 Industry Blueprint / AN Journey Guide, Nov 2024 (PDF, full text)](https://eantc.de/wp-content/uploads/2024/11/TMForum__Autonomous_networks_level_4_industry_blueprint_11_24__S01PLni.pdf)
+- [A regional guide to autonomous networks progress, June 2025 (PDF)](https://info.tmforum.org/rs/021-WLD-815/images/TM_Forum_-_A_regional_guide_to_autonomous_networks_progress.pdf)
+- [Scaling to AN Level 4 to unlock network value, 16 June 2026](https://inform.tmforum.org/research-and-analysis/reports/scaling-to-an-level-4-to-unlock-network-value)
+- [Assessing CSPs' progress towards Level 4 autonomous networks, 18 March 2026](https://inform.tmforum.org/research-and-analysis/reports/assessing-csps-progress-towards-level-4-autonomous-networks)
+- [How telcos worldwide are implementing AN — the benchmark survey, 15 April 2026](https://inform.tmforum.org/features-and-opinion/how-telcos-worldwide-are-implementing-an)
+- [AN Leadership Forum spotlights Level 4 shift, 25 June 2026 — the DTW Ignite 2026 certificate list](https://www.tmforum.org/news-insight/newsroom/autonomous-networks-leadership-forum-spotlights-level-4-shift)
+- [TM Forum accelerates industry momentum — the Innovate Asia 2025 certificate list](https://www.tmforum.org/news-insight/newsroom/tm-forum-accelerates-industry-momentum-toward-autonomous-networks)
+- [ANLAV launch and the three initiatives, June 2025](https://www.fierce-network.com/newswire/tm-forum-launches-first-industry-validation-autonomous-network-progress)
+- [DTW Ignite 2026 Catalyst awards — the full portfolio with operator champions](https://www.tmforum.org/catalysts/awards/DTW%20Ignite%202026-2026)
+- [DTW Ignite 2026 Catalyst awards newsroom summary](https://www.tmforum.org/news-insight/newsroom/dtw-ignite-2026-celebrates-catalyst-awards)
+- [Catalyst C26.0.995 — A2A-T, China Mobile's Dark NOC results](https://www.tmforum.org/catalysts/projects/C26.0.995)
+- [Catalyst C25.5.862 — "Make ANL4 real," the IOH business case](https://www.tmforum.org/catalysts/projects/C25.5.862/make-anl4-real)
+- [e& UAE and TM Forum strategic blueprint, 19 June 2026](https://www.tmforum.org/news-insight/newsroom/e-and-tm-forum-announce-strategic-blueprint-for-autonomous-networks-in-the-ai-era)
+- [IG1218G — Orange Practice on Autonomous Networks](https://www.tmforum.org/resources/how-to-guide/orange-practice-on-autonomous-networks-v1-0-0-ig1218g/)
+- [AI-native networks and autonomous cores](https://inform.tmforum.org/features-and-opinion/ai-native-networks-and-autonomous-cores-how-telecoms-is-re-architecting-the-network-for-the-ai-era)
+- [Level 4 autonomy starts with showing the value](https://inform.tmforum.org/research-and-analysis/proofs-of-concept/level-4-autonomy-starts-with-showing-the-value)
+
+**Operators**
+- [Telefónica — 12 Level 4 use cases, 18 Feb 2026](https://www.telefonica.com/en/communication-room/press-room/telefonica-accelerates-transformation-autonomous-networks-reaches-12-level-4-cases/) · [PDF](https://www.telefonica.com/en/wp-content/uploads/sites/5/2026/02/pr_telefonica_autonomous_networks-.pdf) · [Mobile Europe](https://www.mobileeurope.co.uk/telefonica-reaches-level-4-an-in-12-use-cases-across-brazil-germany-spain/) · [Computer Weekly](https://www.computerweekly.com/news/366639294/Telefonica-accelerates-its-transformation-to-autonomous-networks) · [DTW Ignite 2026 project set](https://www.telefonica.com/en/communication-room/press-room/telefonica-strengthens-leadership-autonomous-networks-dtw-ignite-2026-receives-global-recognition-tm-forum/) · [NOA blog](https://www.telefonica.com/en/communication-room/blog/driving-network-incident-resolution-ai-agents-llms/)
+- [Deutsche Telekom — MINDR](https://www.telekom.com/en/media/media-information/archive/mindr-ai-agents-in-the-network-1102724) · [RAN Guardian detail](https://www.telekom.com/en/media/media-information/archive/ai-agents-for-mobile-network-1099054) · [MWC 2026 MINDR factsheet (PDF)](https://mwc.telekom.com/downloads/DT_MWC2026_Factsheet_MINDR.pdf) · [O-RAN Town whitepaper (PDF)](https://www.telekom.com/resource/blob/1026848/c75d63ea6a638d02cf56bcb3ebe33c0c/dl-230220-o-ran-en-data.pdf)
+- [Verizon — Architecting network autonomy](https://www.verizon.com/about/news/verizon-architecting-network-autonomy) · [Light Reading](https://www.lightreading.com/network-automation/verizon-unleashes-ai-agents-in-the-network-but-keeps-humans-in-the-loop) · [Fierce Network](https://www.fierce-network.com/cloud/verizon-we-are-pushing-hard-toward-level-4-autonomy-critical-segments) · [Fierce on the 85% claim](https://www.fierce-network.com/wireless/verizon-surprises-55k-phone-net-adds-q1) · [DCD](https://www.datacenterdynamics.com/en/news/verizon-turnaround-gathers-momentum-as-ceo-reiterates-companys-ai-vision/) · [RCR analyst piece](https://rcrtech.com/analyst-angle/verizon-cognitive-automation/)
+- [T-Mobile US — Winter Storm Fern, 4 May 2026](https://www.businesswire.com/news/home/20260504272270/en/Every-Second-Counts-T-Mobile-Advances-a-Stronger-Smarter-More-Resilient-Network-for-Americans) · [Fierce at MWC 2026](https://www.fierce-network.com/wireless/mwc-t-mobile-cto-talks-big-autonomous-network-ambitions)
+- [NTT DOCOMO — commercial agentic AI, 25 Feb 2026](https://www.docomo.ne.jp/english/info/media_center/pr/2026/0225_01.html) · [AWS, 2 Mar 2026](https://press.aboutamazon.com/aws/2026/3/ntt-docomo-launches-commercial-5g-core-network-on-aws) · [AWS Database Blog on the twin graph](https://aws.amazon.com/blogs/database/beyond-correlation-finding-root-causes-using-a-network-digital-twin-graph-and-agentic-ai/)
+- [AT&T — EEIM outcomes](https://africa.businessinsider.com/news/atandt-built-an-ai-system-to-prevent-network-outages-it-reduced-customer-downtime-by/mccs858)
+- [BT Group + AWS, 20 Aug 2025](https://press.aboutamazon.com/aws/2025/8/bt-group-extends-agreement-with-aws-to-deliver-smarter-faster-more-reliable-services-for-customers) · [TelcoTitans on re:Invent 2025](https://www.telcotitans.com/btwatch/bt-seeks-to-bring-self-healing-network-vision-to-life-with-a-little-help-from-aws/9974.article) · [Appledore on BT](https://appledoreresearch.com/report/bt-autonomous-networks-and-aws/)
+- [Vodafone CIAS](https://www.telcotitans.com/vodafonewatch/vodafone-global-noc-goes-cloud-native-readying-for-genai/8171.article) · [Field Technician Assist](https://www.telcotitans.com/vodafonewatch/case-study-vodafone-seeing-tangible-ai-success-in-the-field/9584.article) · [Celfocus case study](https://www.celfocus.com/case-studies/vodafone-transforming-field-services-to-boost-customer-trust) · [Vodafone Oman Zero-Touch SOC](https://www.telecomreview.com/articles/telecom-operators/26173-vodafone-oman-building-the-next-generation-of-cyber-defense/) · [Vodafone energy-saving trial](https://www.vodafone.com/news/newsroom/technology/vodafone-trial-of-energy-saving-5g-technology-dials-up-resilience)
+- [Orange — agentic AI maturity path](https://www.rcrwireless.com/20260714/carriers/agentic-ai-orange-says) · [Orange on AN, Level 4 results (video)](https://www.youtube.com/watch?v=yXgKJrwZ-Mo) · [Orange results presentation (PDF)](https://mastermedia.dam-broadcast.com/pm_12751_454_454158-t4ajl82jj9.pdf) · [Orange L4-by-2025 commitment, Feb 2023](https://inform.tmforum.org/features-and-opinion/orange-sets-ambitious-autonomous-network-operation-goals) · [Orange L4 plans](https://inform.tmforum.org/features-and-opinion/orange-pursues-greater-service-agility-with-l4-autonomous-network-plans) · [country-specific approach](https://inform.tmforum.org/features-and-opinion/orange-takes-country-specific-approach-to-network-autonomy)
+- [China Mobile — Li Huidi keynote, AN L4 powering the IQ era](https://capacityglobal.com/news/china-mobile-evp-li-huidi-an-l4-powering-the-iq-era/)
+- [Indosat Ooredoo Hutchison — AI overhaul and capex](https://www.fierce-network.com/wireless/indosat-using-ai-overhaul-its-operations-heres-how)
+- [AIS — Climate Actions, the energy numbers](https://sustainability.ais.co.th/en/sustainability-priorities/act-on-climate/climate-actions)
+- [DNB Malaysia + Ericsson — world-first L4 validation](https://www.telecomtv.com/content/network-automation/dnb-and-ericsson-secure-tm-forum-s-world-first-validation-of-level-4-autonomy-for-5g-service-assurance-54093/) · [Light Reading](https://www.lightreading.com/network-automation/dnb-secures-level-4-automation-validation-for-5g-network) · [Fierce Network](https://www.fierce-network.com/wireless/ai-driven-intent-based-automation-works-malaysia-dnbs-live-5g-network)
+- [Cirion + Grokstream](https://www.fierce-network.com/broadband/cirion-turns-agentic-ai-optimize-its-latin-america-network) · [Grokstream release, 19 May 2026](https://www.grokstream.com/grokstream-selected-by-cirion)
+- [Comcast and AT&T at Network X Americas, May 2026](https://techblog.comsoc.org/2026/05/29/network-x-americas-att-and-comcast-reveal-huge-ai-network-impacts-on-their-operations/)
+- [Jio — ODA implementation results](https://telecomtalk.info/jio-achieves-30percent-cost-reduction-oda-implementation/1001417/)
+
+**Vendors and platforms**
+- [Huawei Autonomous Driving Network (ADN)](https://carrier.huawei.com/en/adn) · [Dark NOC award with China Mobile](https://www.huawei.com/en/news/2025/6/DTW-dark-noc-award) · [OpenAN project launch, 30 June 2026](https://www.huawei.com/en/news/2026/6/openan-project) · [AUTINOps at MWC 2026](https://www.huawei.com/en/news/2026/3/mwc-ai-solution)
+- [Ericsson–Nokia autonomous networks collaboration, 1 Mar 2026](https://www.ericsson.com/en/press-releases/2026/3/ericsson-and-nokia-strengthen-cooperation-to-accelerate-towards-autonomous-networks) · [Nokia's version](https://www.nokia.com/newsroom/nokia-and-ericsson-strengthen-cooperation-to-accelerate-towards-autonomous-networks/) · [SDxCentral](https://www.sdxcentral.com/news/mwc-brings-nokia-and-ericsson-closer-on-autonomous-networks/)
+- [Ericsson Managed Services / Operations Engine](https://www.ericsson.com/en/managed-services) · [AI and intent-based operations](https://www.ericsson.com/en/managed-services/ai-intent-based-operations)
+- [Nokia + AWS agentic AI network slicing with du and Orange](https://www.nokia.com/newsroom/nokia-and-aws-showcase-industry-first-agentic-ai-powered-network-slicing-with-du-and-orange/) · [Nokia Autonomous Networks agent library, 23 June 2026](https://www.nokia.com/newsroom/nokia-advances-autonomous-networks-portfolio-with-upgraded-agentic-ai-capabilities-dtw26-a/)
+- [Google Cloud — autonomous networks at MWC 2026](https://cloud.google.com/blog/topics/telecommunications/autonomous-networks-at-mwc-2026)
+- [ZTE Autonomous Networks White Paper 2026 (PDF)](https://www.zte.com.cn/content/dam/zte-site/res-www-zte-com-cn/mediares/zte/service/ZTE%20Autonomous%20Networks%20White%20Paper%202026%20(EN).pdf)
+- [Solo.io — Zero-Trust Agents for Autonomous Networks](https://www.solo.io/blog/zero-trust-agents-for-autonomous-networks-winning-best-moonshot-catalyst-at-dtw-ignite-2026)
+- [Huawei on OpenAN via SDxCentral](https://www.sdxcentral.com/news/huawei-autonomous-networks-framework-canonized-for-telco-agent-proliferation/)
+- [TelecomTV — L4 approaches first commercial deployments](https://www.telecomtv.com/content/network-automation/l4-autonomous-networks-approach-first-commercial-deployments-52769/)
+
+**Analysts and industry bodies**
+- [McKinsey — Issue Brief: AI-driven telecom networks, 27 Feb 2026](https://www.mckinsey.com.br/industries/technology-media-and-telecommunications/our-insights/issue-brief-ai-driven-telecom-networks)
+- [Capgemini Research Institute — Networks with intelligence](https://www.capgemini.com/insights/research-library/autonomous-networks/) · [full report PDF](https://www.capgemini.com/wp-content/uploads/2025/09/CRI_Autonomous-Network_Final.pdf) · [Capgemini + TELUS, Feb 2026](https://www.capgemini.com/news/press-releases/capgemini-and-telus-to-accelerate-towards-autonomous-telecommunications-networks/)
+- [STL Partners — Achieving next-level network autonomy](https://stlpartners.com/research/achieving-next-level-network-autonomy/) · [full PDF via Nokia](https://www.nokia.com/asset/i/214230/)
+- [Appledore — Agentic AI: Advancing Autonomous Networks](https://appledoreresearch.com/report/agentic-ai-advancing-autonomous-networks/) · [Network Automation Software forecast 2026–2030](https://appledoreresearch.com/report/network-automation-software-nas-market-forecast-2026-2030/)
+- [Omdia / Cisco — Automation and AI for transport networks (PDF)](https://www.cisco.com/c/dam/en/us/products/collateral/service-provider/omdia-automation-and-ai-for-transport-networks-white-paper.pdf) · [Light Reading on the agentic findings](https://www.lightreading.com/ai-machine-learning/omdia-survey-results-the-rise-of-agentic-ai-in-transport-networks)
+- [Heavy Reading / Omdia AIOps survey via Light Reading](https://www.lightreading.com/ai-machine-learning/trust-ai-agents-and-chasing-the-autonomous-network-dream)
+- [Dell'Oro — Level 4 Autonomous RAN: from vision to early reality](https://www.delloro.com/level-4-autonomous-ran-from-vision-to-early-reality/)
+- [GSMA Intelligence — Global Mobile Trends 2026](https://www.gsmaintelligence.com/research/global-mobile-trends-2026)
+- [Nvidia — State of AI in Telecommunications 2026](https://blogs.nvidia.com/blog/ai-in-telco-survey-2026/)
+- [Analysys Mason — the case for NOC–SOC convergence](https://www.analysysmason.com/research/content/short-reports/noc-soc-convergence/) · [why it is becoming a strategic priority](https://www.analysysmason.com/research/content/articles/noc-soc-convergence-strategy/)
+- [RCR Wireless — The road to Level 4, part 1](https://www.rcrwireless.com/20260519/carriers/road-to-level-4-point-solutions-wall-to-wall-autonomy-tm-forum) · [part 2](https://www.rcrwireless.com/20260520/carriers/universal-blueprint-snowflake-telcos-ai-revolution)
+- [Light Reading — Autonomy in action: achieving L4 networks at scale](https://www.lightreading.com/network-platforms/autonomy-in-action-achieving-l4-networks-at-scale)
+- [Fierce Network — telcos hit the Level 4 milestone](https://www.fierce-network.com/cloud/telcos-hit-level-4-autonomous-network-milestone-says-tm-forum)
+- [MapYourTech — Challenges in achieving TM Forum Level 4 and above](https://mapyourtech.com/challenges-in-achieving-tm-forum-level-4-and-above-autonomous-networks/)
+- [TelcoForge — TM Forum CTO on AI and autonomous networks](https://telcoforge.com/news/networks/tm-forum-cto-ai-poses-challenge-to-autonomous-networks/)
+
+**Standards**
+- [ETSI GS ZSM 009-1 — Closed-loop automation: enablers (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf)
+- [ETSI GS ZSM 009-2 — Closed-loop governance (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf)
+- [3GPP TS 28.313 — SON for 5G networks (PDF)](https://www.etsi.org/deliver/etsi_TS/128300_128399/128313/19.02.00_60/ts_128313v190200p.pdf)
+- [3GPP TS 23.288 — NWDAF (PDF)](https://www.etsi.org/deliver/etsi_TS/123200_123299/123288/19.05.00_60/ts_123288v190500p.pdf)
+
+**Labour**
+- [CWA–AT&T 2026 Tentative Agreement summary (PDF)](https://cwa4900.org/wp-content/uploads/2026/02/2026-TA-Summary.pdf)
+
+---
+
+*Compiled August 2026. The ANLAV validation table in §2 was read directly from the TM Forum AN Resources page on 1 August 2026 and is the authoritative list as of that date; TM Forum updates it as new validations are published, so re-check it before presenting.*
