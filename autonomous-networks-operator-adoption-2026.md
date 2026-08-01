@@ -190,6 +190,14 @@ AIS (Thailand) · Chunghwa Telecom (Taiwan) · China Mobile — Anhui, Fujian, G
 
 That is **24+ operator groups across 19 countries and five continents.**
 
+### 3.1 The Autonomous Networks Manifesto — the softer commitment signal
+
+Separate from certification, TM Forum runs an **[Autonomous Networks Manifesto](https://www.tmforum.org/autonomous-networks-manifesto/)** that companies sign to commit to the mission. As of mid-2026 the page shows **95 signatory organisations**. TM Forum names **China Mobile, China Telecom, MTN Group, Orange, Telefónica, Vodafone, Microsoft and Accenture** among them ([AN Mission page](https://www.tmforum.org/missions/autonomous-networks)).
+
+A practical caveat: the roster is rendered as a logo wall rather than as text, so the count is verifiable but a transcribed name list is not. If you need the full roster for a slide, screenshot the live page rather than trusting a transcription.
+
+The level framework itself originates in TM Forum's May 2019 whitepaper, **["Autonomous Networks: Empowering Digital Transformation for the Telecoms Industry"](https://www.tmforum.org/wp-content/uploads/2019/05/22553-Autonomous-Networks-whitepaper.pdf)**, which is where the six-level scale was first published. Cite **IG1218** for the current normative definitions; cite the 2019 whitepaper only for provenance.
+
 ---
 
 ## 4. Where the industry actually is (the honest baseline)
@@ -687,7 +695,7 @@ This is the section to hand to individual department heads. Each use case is des
 
 Two framings worth adopting before you start:
 
-- **The loop, not the model.** ETSI's [GS ZSM 009-1 *Closed-Loop Automation: Enablers*](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf) defines the Monitor–Analyse–Decide–Execute loop and the interfaces between loops. Its companion, [GS ZSM 009-2 *Solutions for automation of closed-loop governance*](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf), is the most under-cited document in the field: it specifies how a human sets goals for, suspends, or overrides an autonomous loop. Most programmes stall on governance, not analytics — put 009-2 in front of a programme team before any analytics material.
+- **The loop, not the model.** ETSI's [GS ZSM 009-1 *Closed-Loop Automation; Part 1: Enablers*](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf) (V1.1.1, June 2021) defines the closed loop and, in **clause 8.1, Closed Loop Governance** — how a human steers, suspends or overrides an autonomous loop via policies, rules and intents — and in **clause 8.2, Closed Loop Coordination**, including delegation and escalation between loops. **This is the most under-cited document in the field.** Most programmes stall on governance, not analytics, so put clause 8 in front of a programme team before any analytics material. Its companion [GS ZSM 009-2 *Solutions for automation of E2E service and network management use cases*](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf) (V1.1.1, June 2022) works those enablers into concrete scenario solutions, with clause 5.4 covering closed-loop governance scenarios specifically.
 - **Conflicting loops are a real failure mode.** At L4 several loops run at once and can pull against each other (an energy loop and an experience loop on the same cluster). ZSM answers with a goal hierarchy — a superior loop delegates non-conflicting goals downward, a subordinate escalates upward when it cannot meet a goal. Note that TM Forum ran a whole Catalyst on this in 2026, ["Conflict management in intent-based networks — Phase II"](https://www.tmforum.org/catalysts/projects/C26.0.930), championed by **Axiata, Etisalat UAE, LG Uplus, Rogers, stc, T-Mobile USA, Telenor, Telstra and Vodafone Germany** — which tells you how seriously nine operators take the problem.
 
 ### 6.1 RAN / radio
@@ -967,24 +975,27 @@ All accessible from the [TM Forum AN Resources page](https://www.tmforum.org/top
 
 ### 8.2 3GPP — the mobile technology-specific layer
 
-| Spec | Scope |
-|---|---|
-| **TS 28.100** | **Levels of autonomous network** for mobile networks — TM Forum used this to build its fault-management task list and weightings |
-| **TR 28.909** | Study on evaluation of autonomous network levels |
-| **TS 28.312** | **Intent-driven management services** for mobile networks |
-| **TR 28.914** | Study on intent-driven management service |
-| **TS 28.104** | Management Data Analytics (MDA) |
-| **TS 28.105** | AI/ML management |
-| **TS 28.313** | **Self-Organizing Networks for 5G** — self-healing, self-optimisation, ANR, PCI, MRO, MLB, CCO |
-| **TS 28.310** | Energy efficiency of 5G |
-| **TS 28.535 / 28.536** | Management services for **communication service assurance** (closed-loop SLS) |
-| **TS 28.530 / 28.531 / 28.541 / 28.554** | Network slicing: concepts, provisioning, NRM, KPIs |
-| **TS 28.533** | Management and orchestration architecture framework |
-| **TS 28.526** | NF management |
-| **TR 28.915** | Study on **network digital twin** management |
-| **TS 23.288** | **NWDAF** — network data analytics (with TS 29.520 for the service API and Analytics IDs) |
-| **TS 37.320** | Minimisation of Drive Tests (MDT) |
-| **Rel-18 / 19 / 20** | AI/ML for the NR air interface (CSI feedback, beam management, positioning); model life-cycle management in Rel-19 |
+**The single most important fact in this section for a sceptical network-engineering audience: the autonomy-level concept is no longer a forum's opinion, it is normative 3GPP specification.** If someone dismisses TM Forum as "just a forum," the answer is TS 28.100.
+
+| Spec | Scope | Version / date |
+|---|---|---|
+| **TS 28.100** | **Levels of autonomous network** — the 3GPP counterpart to the TM Forum level framework. TM Forum used it to build its fault-management task list and weightings | **V19.0.0, Oct 2025** |
+| **[TR 28.909](https://www.etsi.org/deliver/etsi_tr/128900_128999/128909/18.00.00_60/tr_128909v180000p.pdf)** | Study on evaluation of autonomous network levels | V18.0.0 |
+| **[TS 28.312](https://www.etsi.org/deliver/etsi_ts/128300_128399/128312/)** | **Intent-driven management services** for mobile networks | **V19.5.0, Apr 2026** |
+| **TR 28.914** | Study on intent-driven management service | — |
+| **[TS 28.104](https://www.etsi.org/deliver/etsi_ts/128100_128199/128104/)** | Management Data Analytics (MDA / MDAS / MDAF) | **V19.3.0, Oct 2025** |
+| **[TS 28.105](https://www.etsi.org/deliver/etsi_ts/128100_128199/128105/)** | AI/ML management | **V19.5.0, Apr 2026** |
+| **[TS 28.313](https://www.etsi.org/deliver/etsi_ts/128300_128399/128313/)** | **Self-Organizing Networks for 5G** — self-configuration, self-healing, self-optimisation; ANR, PCI, MRO, MLB, CCO | **V19.2.0, Jan 2026** |
+| **TS 28.310** | Energy efficiency of 5G | — |
+| **[TS 28.535](https://www.etsi.org/deliver/etsi_ts/128500_128599/128535/)** / **[28.536](https://www.etsi.org/deliver/etsi_ts/128500_128599/128536/)** | Management services for **communication service assurance** (closed-loop SLS): requirements; stage 2/3 | **V19.0.0, Oct 2025** / **V19.2.0, Nov 2025** |
+| **[TS 28.530](https://www.etsi.org/deliver/etsi_ts/128500_128599/128530/)** / **[28.531](https://www.etsi.org/deliver/etsi_ts/128500_128599/128531/)** / **[28.541](https://www.etsi.org/deliver/etsi_ts/128500_128599/128541/)** / **28.554** | Network slicing: concepts and requirements; provisioning; 5G NRM; slice KPIs | **V19.0.0 Jan 2026** / **V19.2.0 Nov 2025** / **V19.7.0 Apr 2026** / — |
+| **TS 28.533** | Management and orchestration architecture framework | — |
+| **TS 28.526** | NF management | — |
+| **TR 28.915** | Study on **network digital twin** management | — |
+| **[TS 23.288](https://www.etsi.org/deliver/etsi_ts/123200_123299/123288/)** | **NWDAF** — network data analytics; Analytics IDs defined across clauses 6.3–6.23 (with TS 29.520 for the service API) | Rel-19 |
+| **[TR 37.817](https://www.3gpp.org/ftp/Specs/archive/37_series/37.817/)** | **AI/ML for NG-RAN** — the functional framework (data collection, model training, model inference, actor) and the three founding use cases: **network energy saving, load balancing, mobility optimisation** | V17.0.0 (final) |
+| **TS 37.320** | Minimisation of Drive Tests (MDT) | — |
+| **Rel-18 / 19 / 20** | AI/ML for the NR air interface (CSI feedback, beam management, positioning); model life-cycle management in Rel-19. SA5 has an approved **6G management and orchestration study (`FS_6G_OAM`)** in Rel-20 — **automation and autonomy are being specified as 6G foundations, not retrofitted**, so the data-collection and closed-loop decisions you take now determine your 6G readiness | — |
 
 ### 8.3 ETSI
 
@@ -993,13 +1004,18 @@ All accessible from the [TM Forum AN Resources page](https://www.tmforum.org/top
 | **GS ZSM 002** | Zero-touch network and Service Management **reference architecture** |
 | **GS ZSM 003** | End-to-end network slicing |
 | **GS ZSM 008** | Cross-domain E2E service lifecycle management |
-| **[GS ZSM 009-1](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf)** | **Closed-loop automation: enablers** — the Monitor–Analyse–Decide–Execute loop |
-| **[GS ZSM 009-2](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf)** | **Closed-loop governance** — how a human sets goals for, suspends or overrides a loop. **Read this one first** |
-| **GS ZSM 009-3** | Advanced topics in closed-loop automation |
-| **GS ZSM 011 / 016** | Intent-driven autonomous networks; intent-driven closed loops |
-| **GS ZSM 012** | AI enabling technology |
-| **GS ZSM 017** | Closed-loop automation **security** aspects |
-| **GS ZSM 018** | **Network digital twin** for enhanced ZSM |
+| **[GS ZSM 009-1](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf)** V1.1.1, Jun 2021 | **Closed-Loop Automation; Part 1: Enablers.** Contains **clause 8.1 Closed Loop Governance** and **clause 8.2 Closed Loop Coordination** (delegation, escalation). **Read this one first** |
+| **[GS ZSM 009-2](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf)** V1.1.1, Jun 2022 | Part 2: Solutions for automation of E2E service and network management use cases. Clause 5.3 closed-loop coordination, **clause 5.4 closed-loop governance scenarios** |
+| **GR ZSM 009-3** V1.1.1, Aug 2023 | Part 3: Advanced topics — learning and cognitive capabilities, multi-vendor and multi-domain closed loops |
+| **GS ZSM 012** V1.1.1, Dec 2022 | Enablers for AI-based network and service automation |
+| **GS ZSM 014** V1.1.1, Mar 2024 | ZSM security aspects |
+| **GS ZSM 016** V1.1.1, Oct 2024 | **Intent-driven closed loops** |
+| **GS ZSM 018** V1.1.1, Dec 2024 | **Network digital twin** for enhanced ZSM |
+| **GR ZSM 017** V1.1.1, Jan 2026 | Closed-loop automation **security** aspects |
+| **GR ZSM 019** V1.1.1, Jan 2026 | ZSM framework for Network as a Service |
+| **[GR ZSM 020](https://www.etsi.org/deliver/etsi_gr/ZSM/001_099/020/01.01.01_60/gr_zsm020v010101p.pdf)** V1.1.1, Jan 2026 | **Study on the Utilization of Agents in Autonomous Networks.** If agentic AI is part of your pitch, this is the document to put in front of a risk committee — a standards body treating LLM-based agents in network operations as an engineering problem with guardrails, scope limits and accountability boundaries |
+| **[GS ENI 005](https://www.etsi.org/deliver/etsi_gs/ENI/001_099/005/04.01.01_60/gs_ENI005v040101p.pdf)** V4.1.1, Jan 2026 | ENI system architecture — the cognitive, context-aware policy layer |
+| **[EN 304 223](https://www.etsi.org/deliver/etsi_en/304200_304299/304223/02.01.01_60/en_304223v020101p.pdf)** V2.1.1, Dec 2025 | **Securing AI: baseline cyber security requirements for AI models and systems.** Note this is an **EN — a European Norm**, with formal standing in the European standardisation system, not a group specification. When leadership asks "what about the risk," this is the answer |
 | **F5G 004 / 006 / 024 / 027** | F5G network architecture and E2E management; F5G-A |
 | **F5G 019** | **F5G autonomous network level definition** (fixed/optical) |
 | **ENI 035** | **IP domain AN level definition** |
@@ -1007,12 +1023,12 @@ All accessible from the [TM Forum AN Resources page](https://www.tmforum.org/top
 
 ### 8.4 ITU-T, IETF, O-RAN, GSMA, CCSA
 
-- **ITU-T**: **Y.3061** autonomous networks architecture framework (Study Group 13); Y.3172 ML architecture.
+- **ITU-T Study Group 13** — matters in regulated markets that give ITU-T Recommendations procurement weight: **[Y.3061 *Autonomous networks: architecture framework*](https://www.itu.int/rec/T-REC-Y.3061-202312-I/en)** (approved 14 Dec 2023, the principal AN architecture Recommendation and the durable output of the Focus Group on Autonomous Networks); **[Y.3062 *Trustworthiness evaluation for IMT-2020 and beyond with autonomous network functions*](https://www.itu.int/rec/T-REC-Y.3062-202502-I/en)** (14 Feb 2025); **[Y.3064 *Autonomous networks: knowledge management*](https://www.itu.int/rec/T-REC-Y.3064-202512-I)** (14 Dec 2025); plus Y.3172, the 2019 ML architecture framework.
 - **IETF**: **RFC 9315** Intent-Based Networking; **RFC 8969** service and network management automation framework; **RFC 8453** ACTN; **RFC 8309** service model; **RFC 8299 / 8466** L3VPN and L2VPN service models; **RFC 8632** alarm YANG model; **RFC 8402 / 8986** Segment Routing and SRv6; **RFC 8955** BGP FlowSpec; plus the digital-twin-network concepts and reference architecture work.
-- **O-RAN Alliance**: Non-RT RIC and Near-RT RIC, SMO, and the **A1 / E2 / O1 / O2 / R1** interfaces. **R1** is the one to watch — it is the interface Ericsson and Nokia have converged on for rApp portability.
+- **O-RAN Alliance**: **SMO** is the outer framework; the **Non-RT RIC** sits within it hosting **rApps** on timescales **≥1 second**, and the **Near-RT RIC** hosts **xApps** between **10 ms and 1 second**. **A1** carries policy and enrichment from Non-RT RIC to Near-RT RIC; **E2** carries control and telemetry to the O-CU/O-DU; **O1** carries FCAPS from SMO to O-RAN nodes; **O2** carries cloud-resource management to the O-Cloud; **R1** is the rApp-to-SMO interface — **the one to watch, because it is what Ericsson and Nokia converged on for rApp portability.** Two specifications worth naming: **O-RAN.WG2.AIML v01.03** (the AI/ML workflow — data collection, training, validation, deployment to inference host, monitoring, retraining) and **O-RAN.WG1.NESUC-R003 v02.00** (the Network Energy Saving use case, the highest-value single O-RAN reference for a CFO argument). Release waves: [71 documents released since November 2025](https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025) and [59 more since March 2026](https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026), the latter moving SMO toward a service-based architecture with intent-driven management, aligning with TMF921 and TS 28.312 rather than diverging from them.
 - **GSMA**: **FS.11** (SS7 interconnect security), **FS.19** (Diameter), **FS.20** (GTP-C) — the basis for autonomous signalling-attack blocking; plus the GSMA/operator **Open Telco LLM** work on telecom foundation models.
 - **CCSA**: aligns its AN level definitions to the same scale; a major contributor alongside CAICT.
-- **Linux Foundation**: **OpenAN** (autonomous networks, A2A-T runtime), **Nephio** (Kubernetes-native intent for telco workloads), ONAP, Sylva, Anuket, CAMARA.
+- **Linux Foundation**: **OpenAN** (autonomous networks, A2A-T runtime), **Nephio** (Kubernetes-native intent for telco workloads), ONAP, Anuket, OpenSlice, CAMARA. Two current papers worth reading: LF Networking's **["Architecting Autonomy," February 2026](https://lfnetworking.org/wp-content/uploads/sites/7/2026/02/lfn_agentic_ai_2026.pdf)** — the open-source counterpart to ETSI GR ZSM 020, notable for treating **Model Context Protocol (MCP)** as the vendor-neutral agent interface layer — and the **[Sylva AI whitepaper, April 2026](https://sylvaproject.org/wp-content/uploads/sites/33/2026/04/sylva_wp_ai_sylva_project_ecosystem042226.pdf)** on sharing a cloud-native substrate between AI/ML and telco workloads.
 - **Data-plane modelling**: **OpenConfig** and **OpenROADM** over **NETCONF / RESTCONF / gNMI** — the practical prerequisite for any closed loop that has to write to a device.
 
 
@@ -1215,7 +1231,7 @@ Then apply George Glass's lifecycle test: **China Mobile skipped planning automa
 
 **Step 4 — Instrument, then hand over the Decision step last.** The gating dimension is almost always **Decision**, and the blocker is trust rather than capability. Follow BT's pattern: **agent recommendations reviewed by humans → automation boundary widens as validated outcomes accumulate.** Follow DOCOMO's partition: deterministic automation for known failure modes, agents only for the novel ones. Follow Verizon's sequencing: one domain into production at a time.
 
-**Step 5 — Build the safety apparatus as a deliverable, not an afterthought.** Digital-twin validation before any change reaches production; explicit rollback; blast-radius caps; full action-and-outcome logging for audit; explainability as a named requirement. Read **ETSI GS ZSM 009-2** on closed-loop governance before you read anything about analytics. If you are deploying agents with tool access, look at the **IPOE model — Identity, Policy, Observability, Evidence** — from the Zero-Trust Agents Catalyst championed by Orange, Telefónica, Telstra and Vodafone.
+**Step 5 — Build the safety apparatus as a deliverable, not an afterthought.** Digital-twin validation before any change reaches production; explicit rollback; blast-radius caps; full action-and-outcome logging for audit; explainability as a named requirement. Read **ETSI GS ZSM 009-1 clause 8** (closed-loop governance and coordination) before you read anything about analytics, and if agents are in scope, **GR ZSM 020** on the utilisation of agents in autonomous networks and **EN 304 223** on baseline cyber security for AI models and systems. If you are deploying agents with tool access, adopt the **IPOE model — Identity, Policy, Observability, Evidence** — from the Zero-Trust Agents Catalyst championed by Orange, Telefónica, Telstra and Vodafone: only approved agents enter production, every action is bounded by delegated authority and policy, runtime behaviour is visible across agent/tool/model interactions, and every critical decision retains end-to-end evidence.
 
 **Step 6 — Plan for conflicting loops now, not later.** At L4 several loops run at once and an energy loop and an experience loop will pull against each other. ETSI ZSM's answer is a **goal hierarchy** — a superior loop delegates non-conflicting goals downward, a subordinate escalates when it cannot meet one. Nine operators are working on this together in a Catalyst; do not invent your own.
 
@@ -1329,10 +1345,19 @@ Stated explicitly so that nothing in the tables above is quietly load-bearing on
 - [TelcoForge — TM Forum CTO on AI and autonomous networks](https://telcoforge.com/news/networks/tm-forum-cto-ai-poses-challenge-to-autonomous-networks/)
 
 **Standards**
-- [ETSI GS ZSM 009-1 — Closed-loop automation: enablers (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf)
-- [ETSI GS ZSM 009-2 — Closed-loop governance (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf)
-- [3GPP TS 28.313 — SON for 5G networks (PDF)](https://www.etsi.org/deliver/etsi_TS/128300_128399/128313/19.02.00_60/ts_128313v190200p.pdf)
-- [3GPP TS 23.288 — NWDAF (PDF)](https://www.etsi.org/deliver/etsi_TS/123200_123299/123288/19.05.00_60/ts_123288v190500p.pdf)
+- [TM Forum Autonomous Networks Manifesto](https://www.tmforum.org/autonomous-networks-manifesto/) · [the original 2019 AN whitepaper that defined L0–L5 (PDF)](https://www.tmforum.org/wp-content/uploads/2019/05/22553-Autonomous-Networks-whitepaper.pdf)
+- [ETSI GS ZSM 009-1 — Closed-Loop Automation, Part 1: Enablers (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00901/01.01.01_60/gs_ZSM00901v010101p.pdf) — governance is clause 8.1, coordination clause 8.2
+- [ETSI GS ZSM 009-2 — Part 2: Solutions for automation of E2E service and network management use cases (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/00902/01.01.01_60/gs_ZSM00902v010101p.pdf)
+- [ETSI GR ZSM 020 — Study on the Utilization of Agents in Autonomous Networks (PDF)](https://www.etsi.org/deliver/etsi_gr/ZSM/001_099/020/01.01.01_60/gr_zsm020v010101p.pdf)
+- [ETSI GS ZSM 016 — Intent-driven closed loops (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/016/01.01.01_60/gs_ZSM016v010101p.pdf) · [GS ZSM 018 — Network digital twin (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/018/01.01.01_60/gs_ZSM018v010101p.pdf) · [GS ZSM 012 — AI enablers (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/012/01.01.01_60/gs_ZSM012v010101p.pdf) · [GS ZSM 014 — security (PDF)](https://www.etsi.org/deliver/etsi_gs/ZSM/001_099/014/01.01.01_60/gs_ZSM014v010101p.pdf)
+- [ETSI EN 304 223 — Securing AI: baseline cyber security requirements for AI models and systems (PDF)](https://www.etsi.org/deliver/etsi_en/304200_304299/304223/02.01.01_60/en_304223v020101p.pdf)
+- [ETSI GS ENI 005 — ENI system architecture (PDF)](https://www.etsi.org/deliver/etsi_gs/ENI/001_099/005/04.01.01_60/gs_ENI005v040101p.pdf)
+- 3GPP version directories: [TS 28.312 intent](https://www.etsi.org/deliver/etsi_ts/128300_128399/128312/) · [TS 28.313 SON](https://www.etsi.org/deliver/etsi_ts/128300_128399/128313/) · [TS 28.104 MDA](https://www.etsi.org/deliver/etsi_ts/128100_128199/128104/) · [TS 28.105 AI/ML mgmt](https://www.etsi.org/deliver/etsi_ts/128100_128199/128105/) · [TS 28.535](https://www.etsi.org/deliver/etsi_ts/128500_128599/128535/) · [TS 28.536](https://www.etsi.org/deliver/etsi_ts/128500_128599/128536/) · [TS 28.530](https://www.etsi.org/deliver/etsi_ts/128500_128599/128530/) · [TS 28.531](https://www.etsi.org/deliver/etsi_ts/128500_128599/128531/) · [TS 28.541](https://www.etsi.org/deliver/etsi_ts/128500_128599/128541/) · [TS 23.288 NWDAF](https://www.etsi.org/deliver/etsi_ts/123200_123299/123288/)
+- [3GPP TR 28.909 — study on evaluation of AN levels (PDF)](https://www.etsi.org/deliver/etsi_tr/128900_128999/128909/18.00.00_60/tr_128909v180000p.pdf) · [TR 37.817 — AI/ML for NG-RAN, archive](https://www.3gpp.org/ftp/Specs/archive/37_series/37.817/)
+- [3GPP TS 28.313 — SON for 5G, direct PDF](https://www.etsi.org/deliver/etsi_TS/128300_128399/128313/19.02.00_60/ts_128313v190200p.pdf) · [TS 23.288 — NWDAF, direct PDF](https://www.etsi.org/deliver/etsi_TS/123200_123299/123288/19.05.00_60/ts_123288v190500p.pdf)
+- ITU-T: [Y.3061 AN architecture framework](https://www.itu.int/rec/T-REC-Y.3061-202312-I/en) · [Y.3062 trustworthiness evaluation](https://www.itu.int/rec/T-REC-Y.3062-202502-I/en) · [Y.3064 knowledge management](https://www.itu.int/rec/T-REC-Y.3064-202512-I)
+- O-RAN release waves: [Nov 2025 → Mar 2026](https://www.o-ran.org/blog/71-new-or-updated-o-ran-technical-documents-released-since-november-2025) · [Mar 2026 → Jun 2026](https://www.o-ran.org/blog/59-new-or-updated-o-ran-technical-documents-released-since-march-2026)
+- [LF Networking — Architecting Autonomy: agentic AI in networking, Feb 2026 (PDF)](https://lfnetworking.org/wp-content/uploads/sites/7/2026/02/lfn_agentic_ai_2026.pdf) · [Sylva AI whitepaper, Apr 2026 (PDF)](https://sylvaproject.org/wp-content/uploads/sites/33/2026/04/sylva_wp_ai_sylva_project_ecosystem042226.pdf)
 
 **Labour**
 - [CWA–AT&T 2026 Tentative Agreement summary (PDF)](https://cwa4900.org/wp-content/uploads/2026/02/2026-TA-Summary.pdf)
